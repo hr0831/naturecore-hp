@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校関係者の方へ | NPO法人 Naturecore</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif;
+    color: #3A2E1F; background: #FAF7F0; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-decoration: none; transition: 0.3s; }
+  ul { list-style: none; }
+
+  :root {
+    --main: #3B7A57; --sub: #A8D5BA; --accent: #F4C95D;
+    --base: #FAF7F0; --text: #3A2E1F; --white: #FFFFFF;
+  }
+
+  header {
+    position: fixed; top: 0; left: 0; width: 100%;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000; padding: 15px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+    .logo { display: flex; align-items: center; }
+  .logo a { display: flex; align-items: center; }
+  .logo img {
+    height: 50px; width: auto; display: block;
+    transition: 0.3s;
+  }
+  .logo a:hover img { opacity: 0.8; }
+  nav ul { display: flex; gap: 25px; align-items: center; }
+  nav a { color: var(--text); font-weight: 500; font-size: 15px; }
+  nav a:hover { color: var(--main); }
+  .nav-cta {
+    background: var(--accent); color: var(--text) !important;
+    padding: 10px 20px; border-radius: 30px; font-weight: bold;
+  }
+  .nav-cta:hover { background: var(--main); color: white !important; }
+  .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--main); }
+
+  .page-hero {
+    margin-top: 70px;
+    height: 350px;
+    background: linear-gradient(135deg, rgba(59,122,87,0.5), rgba(0,0,0,0.4)),
+                url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600') center/cover;
+    display: flex; align-items: center; justify-content: center;
+    color: white; text-align: center; position: relative;
+  }
+  .page-hero h1 {
+    font-size: clamp(28px, 4vw, 42px); font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5); letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .page-hero p {
+    font-size: clamp(13px, 1.5vw, 16px);
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5); letter-spacing: 0.2em;
+  }
+
+  .breadcrumb {
+    background: white; padding: 15px 30px;
+    font-size: 13px; color: #888;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .breadcrumb a { color: var(--main); }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb-container { max-width: 1100px; margin: 0 auto; }
+
+  section { padding: 80px 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-title {
+    text-align: center; font-size: clamp(24px, 3.5vw, 34px);
+    color: var(--main); margin-bottom: 15px; font-weight: bold;
+  }
+  .section-subtitle {
+    text-align: center; color: #888; margin-bottom: 50px; font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+
+  .concept { background: var(--white); }
+  .concept-text {
+    max-width: 700px; margin: 0 auto; text-align: center;
+    font-size: 16px; line-height: 2.2;
+  }
+
+  /* プログラム例 */
+  .programs { background: var(--base); }
+  .program-list { max-width: 800px; margin: 0 auto; }
+  .program-card {
+    background: white; padding: 30px; border-radius: 15px;
+    margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-top: 5px solid var(--accent);
+  }
+  .program-card h3 {
+    color: var(--main); font-size: 20px; margin-bottom: 10px;
+  }
+  .program-card .target {
+    display: inline-block; background: var(--sub); color: var(--main);
+    padding: 4px 12px; border-radius: 15px; font-size: 12px;
+    font-weight: bold; margin-bottom: 10px;
+  }
+  .program-card p { font-size: 14px; line-height: 1.8; color: #555; }
+  .program-card ul {
+    margin-top: 15px; padding-left: 0;
+  }
+  .program-card ul li {
+    padding: 6px 0 6px 25px; position: relative; font-size: 13px;
+  }
+  .program-card ul li::before {
+    content: '✓'; position: absolute; left: 0;
+    color: var(--main); font-weight: bold;
+  }
+
+  /* 流れ */
+  .flow { background: var(--white); }
+  .flow-list { max-width: 700px; margin: 0 auto; }
+  .flow-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    margin-bottom: 25px;
+  }
+  .flow-num {
+    flex-shrink: 0; width: 50px; height: 50px; border-radius: 50%;
+    background: var(--accent); color: var(--text); display: flex;
+    align-items: center; justify-content: center; font-weight: bold;
+    font-size: 20px;
+  }
+  .flow-content {
+    flex: 1; background: var(--base); padding: 20px; border-radius: 12px;
+  }
+  .flow-content h4 { color: var(--main); font-size: 16px; margin-bottom: 5px; }
+  .flow-content p { font-size: 14px; color: #555; }
+
+  /* 料金表 */
+  .price { background: var(--base); }
+  .price-table {
+    max-width: 700px; margin: 0 auto; background: white;
+    border-radius: 15px; overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .price-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 18px 25px; border-bottom: 1px solid #f0f0f0;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row.header {
+    background: var(--main); color: white; font-weight: bold;
+  }
+  .price-row .label { color: var(--main); font-weight: 500; }
+  .price-row.header .label { color: white; }
+  .price-note {
+    text-align: center; font-size: 13px; color: #888;
+    margin-top: 20px; line-height: 1.8;
+  }
+
+  /* 実績 */
+  .results { background: var(--white); }
+  .result-list {
+    max-width: 800px; margin: 0 auto;
+    background: var(--base); padding: 30px; border-radius: 15px;
+  }
+  .result-list ul li {
+    padding: 10px 0 10px 25px; position: relative;
+    border-bottom: 1px dashed #ddd; font-size: 14px;
+  }
+  .result-list ul li:last-child { border-bottom: none; }
+  .result-list ul li::before {
+    content: '🏫'; position: absolute; left: 0;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--main), #2C5D42);
+    color: white; text-align: center;
+  }
+  .cta h2 {
+    font-size: clamp(24px, 3vw, 32px); margin-bottom: 15px; color: white;
+  }
+  .cta p { margin-bottom: 30px; font-size: 15px; opacity: 0.9; }
+  .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+  .btn-large {
+    display: inline-block; background: var(--accent); color: var(--text);
+    padding: 20px 50px; border-radius: 50px; font-weight: bold;
+    font-size: 18px; transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+  .btn-large:hover {
+    transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+  .btn-outline {
+    display: inline-block; background: transparent; color: white;
+    padding: 18px 40px; border-radius: 50px; font-weight: bold;
+    font-size: 16px; border: 2px solid white; transition: 0.3s;
+  }
+  .btn-outline:hover { background: white; color: var(--main); }
+
+  footer { background: #2C2419; color: white; padding: 50px 20px 20px; }
+  .footer-container { max-width: 1100px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-info h4 { margin-bottom: 15px; color: var(--accent); }
+  .footer-info p { font-size: 13px; line-height: 1.8; color: #ccc; }
+  .footer-sns h4 { margin-bottom: 15px; color: var(--accent); font-size: 14px; }
+  .sns-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .sns-btn {
+    width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent !important;
+    border: none; outline: none;
+    transition: 0.3s;
+  }
+  .sns-btn:hover { background: transparent !important; }
+  .sns-btn img {
+    width: 100%; height: 100%; object-fit: contain;
+    transition: 0.3s;
+  }
+  .sns-btn:hover img { transform: scale(1.1); }
+  .sns-btn:hover { background: var(--accent); color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+    text-align: center; font-size: 12px; color: #888;
+  }
+
+  .pagetop {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--main); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s; z-index: 100;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 12px 15px; }
+        .logo img { height: 40px; }
+    nav ul {
+      display: none; position: absolute; top: 100%; left: 0; width: 100%;
+      background: white; flex-direction: column; padding: 20px; gap: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    nav ul.open { display: flex; }
+    .menu-toggle { display: block; }
+
+    .page-hero { margin-top: 60px; height: 120px; }
+    .page-hero h1 { font-size: 22px; margin-bottom: 4px; }
+    .page-hero p { font-size: 11px; }
+
+    section { padding: 60px 15px; }
+    .flow-item { gap: 15px; }
+    .flow-num { width: 40px; height: 40px; font-size: 16px; }
+    .price-row { padding: 14px 18px; font-size: 13px; }
+    .footer-top { grid-template-columns: 1fr; gap: 25px; }
+    .sns-row { justify-content: space-around; gap: 8px; }
+    .sns-btn { width: 55px; height: 55px; font-size: 24px; }
+    .btn-large { padding: 16px 35px; font-size: 16px; }
+    .btn-outline { padding: 14px 30px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="naturecore_top.html">
+      <img src="images/logo.png" alt="NPO法人 Naturecore">
+    </a>
+  </div>
+  <nav>
+    <ul id="navMenu">
+      <li><a href="🔗ここにURL🔗">活動内容</a></li>
+      <li><a href="https://naturecore.one/about-us/">私たちについて</a></li>
+      <li><a href="https://naturecore.one/photos/">ギャラリー</a></li>
+      <li><a href="🔗ここにURL🔗">お知らせ</a></li>
+      <li><a href="https://naturecore.one/contact/" class="nav-cta">お問合せ</a></li>
+    </ul>
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div>
+    <h1>学校関係者の方へ</h1>
+    <p>FOR SCHOOLS</p>
+  </div>
+</section>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-container">
+    <a href="naturecore_top.html">ホーム</a> &gt; 学校関係者の方へ
+  </div>
+</div>
+
+<section class="concept">
+  <div class="container">
+    <h2 class="section-title">生徒の心に残る、自然体験を</h2>
+    <p class="section-subtitle">CONCEPT</p>
+    <p class="concept-text">
+      修学旅行・宿泊学習・校外学習など、<br>
+      学校行事のなかで「生きた学び」を提供します。<br>
+      自然環境のなかでの体験は、教室では得られない<br>
+      気づきと成長の機会となります。
+    </p>
+  </div>
+</section>
+
+<section class="programs">
+  <div class="container">
+    <h2 class="section-title">プログラム例</h2>
+    <p class="section-subtitle">PROGRAMS</p>
+    <div class="program-list">
+      <div class="program-card">
+        <span class="target">小学校 5・6年生</span>
+        <h3>🏕 自然体験宿泊学習(1泊2日)</h3>
+        <p>清流での川遊び、森林散策、野外炊飯など、自然のなかで仲間と協力する力を育みます。</p>
+        <ul>
+          <li>川での自然観察・水生生物調査</li>
+          <li>森林散策・植物観察</li>
+          <li>野外炊飯・キャンプファイヤー</li>
+          <li>振り返り・グループワーク</li>
+        </ul>
+      </div>
+      <div class="program-card">
+        <span class="target">中学校 修学旅行</span>
+        <h3>🌲 SDGs体験プログラム(2泊3日)</h3>
+        <p>地域の自然・産業を学びながら、持続可能な社会について考える探究型プログラム。</p>
+        <ul>
+          <li>清流の生態系学習</li>
+          <li>地域の伝統工芸体験</li>
+          <li>SDGsをテーマにしたディスカッション</li>
+          <li>成果発表会</li>
+        </ul>
+      </div>
+      <div class="program-card">
+        <span class="target">高校 探究学習</span>
+        <h3>🔬 フィールドワーク型プログラム(日帰り〜)</h3>
+        <p>環境問題・地域課題をテーマにした探究学習をサポート。事前事後学習も含めて設計可能。</p>
+        <ul>
+          <li>テーマ設定の相談</li>
+          <li>現地フィールドワーク</li>
+          <li>地域住民へのインタビュー</li>
+          <li>研究発表サポート</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="container">
+    <h2 class="section-title">ご利用までの流れ</h2>
+    <p class="section-subtitle">FLOW</p>
+    <div class="flow-list">
+      <div class="flow-item">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>お問合せ・資料請求</h4>
+          <p>まずはお気軽にご連絡ください。資料をお送りいたします</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>ご相談・カスタマイズ</h4>
+          <p>学年・人数・目的に合わせて、最適なプログラムをご提案</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>下見・打ち合わせ</h4>
+          <p>必要に応じて、教員の方の下見をご案内します</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>ご契約・準備</h4>
+          <p>事前資料・しおり原稿などもサポートいたします</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>当日実施・報告</h4>
+          <p>経験豊富なスタッフが安全に運営。実施後にレポートをお送りします</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="price">
+  <div class="container">
+    <h2 class="section-title">料金の目安</h2>
+    <p class="section-subtitle">PRICE</p>
+    <div class="price-table">
+      <div class="price-row header">
+        <div class="label">プラン</div>
+        <div>料金(1人あたり)</div>
+      </div>
+      <div class="price-row">
+        <div class="label">日帰りプログラム</div>
+        <div>◯,◯◯◯円〜</div>
+      </div>
+      <div class="price-row">
+        <div class="label">1泊2日プログラム</div>
+        <div>◯◯,◯◯◯円〜</div>
+      </div>
+      <div class="price-row">
+        <div class="label">2泊3日プログラム</div>
+        <div>◯◯,◯◯◯円〜</div>
+      </div>
+    </div>
+    <p class="price-note">
+      ※宿泊費・食事・体験費用込み(交通費別途)<br>
+      ※人数・内容によって変動します。詳細はお見積もりいたします。
+    </p>
+  </div>
+</section>
+
+<section class="results">
+  <div class="container">
+    <h2 class="section-title">過去のご利用校</h2>
+    <p class="section-subtitle">RESULTS</p>
+    <div class="result-list">
+      <ul>
+        <li>◯◯市立◯◯小学校(自然体験学習)</li>
+        <li>△△市立△△中学校(修学旅行)</li>
+        <li>◇◇県立◇◇高等学校(探究学習)</li>
+        <li>□□大学附属□□中学校(SDGs学習)</li>
+        <li>その他、全国の小・中・高校でご利用いただいています</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>まずは資料をお取り寄せください</h2>
+    <p>プログラム詳細・料金の資料を無料でお送りします</p>
+    <div class="btn-group">
+      <a href="🔗ここにURL🔗" class="btn-large">▶ 資料請求はこちら</a>
+      <a href="🔗ここにURL🔗" class="btn-outline">お問合せフォーム</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-info">
+        <h4>NPO法人 Naturecore</h4>
+        <p>自然体験を通して「生きる楽しさ」が得られる社会をつくる。<br>清流王国・郡上を拠点に活動しています。</p>
+      </div>
+      <div class="footer-sns">
+        <h4>SNS / BLOG</h4>
+                <div class="sns-row">
+          <!-- 🔗LINK⑮: Facebook -->
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook">
+            <img src="images/facebook.png" alt="Facebook">
+          </a>
+          <!-- 🔗LINK⑯: Instagram -->
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram">
+            <img src="images/instagram.png" alt="Instagram">
+          </a>
+          <!-- 🔗LINK⑰: LINE -->
+          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE">
+            <img src="images/line.png" alt="LINE">
+          </a>
+          <!-- 🔗LINK⑱: Blog -->
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog">
+            <img src="images/blog.png" alt="Blog">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 NPO法人 Naturecore. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a href="#" class="pagetop">↑</a>
+
+</body>
+</html>

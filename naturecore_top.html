@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPO法人 Naturecore | 自然体験を通して"生きる楽しさ"を</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+    .sp-only { display: none; }
+
+  @media (max-width: 600px) {
+    .sp-only { display: inline; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN',
+  'ヒラギノ丸ゴ ProN W4', 'Hiragino Sans', 'メイリオ',
+  Meiryo, sans-serif;
+    color: #1F1A14; background: #FAFCFB; line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; text-decoration: none; transition: 0.3s; }
+  ul { list-style: none; }
+
+  :root {
+    --main: #3B7A57;
+    --accent: #F4C95D;
+    --sky: #5BB8DC;
+    --sky-light: #B8E0EE;
+    --lime: #A5D63F;
+    --lime-pastel: #C5E063;
+    --text: #1F1A14;
+    --gray: #888;
+    --base: #FAFCFB;
+    --light: #F7F9F7;
+    --white: #FFFFFF;
+  }
+
+  /* ===== ヘッダー ===== */
+  header {
+    position: fixed; top: 0; left: 0; width: 100%;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(15px);
+    box-shadow: 0 1px 10px rgba(0,0,0,0.04);
+    z-index: 1000; padding: 15px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo a { display: flex; align-items: center; }
+  .logo img { height: 50px; width: auto; }
+  nav ul { display: flex; gap: 25px; align-items: center; }
+  nav a {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  nav a:hover { color: var(--sky); }
+  .nav-cta {
+    background: var(--sky); color: white !important;
+    padding: 10px 22px; border-radius: 30px;
+    font-weight: 800;
+    transition: 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--main);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91,184,220,0.3);
+  }
+  .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--main); }
+
+  /* ===== ヒーロー（3分割スライドショー） ===== */
+  .hero {
+    margin-top: 0;
+    padding-top: 80px;
+    height: 90vh;
+    min-height: 700px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-column {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-column-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+  }
+  .hero-column-slide.active {
+    opacity: 1;
+  }
+
+  .hero-column::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg,
+      rgba(91,184,220,0.15) 0%,
+      rgba(0,0,0,0.1) 50%,
+      rgba(59,122,87,0.25) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* ★ PC：カラムラベルをヘッダー直下に配置 */
+  .hero-column-label {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: white;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    white-space: nowrap;
+    opacity: 0.85;
+  }
+
+  /* 中央のメインキャッチコピー */
+  .hero-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 40px;
+    pointer-events: none;
+    animation: fadeUp 1.2s ease;
+  }
+  .hero-center .hero-inner {
+    pointer-events: auto;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: clamp(36px, 6.5vw, 78px);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 80px;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-shadow:
+      0 4px 20px rgba(0,0,0,0.4),
+      0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 .accent-yellow {
+    background: linear-gradient(transparent 62%, var(--accent) 62%);
+    padding: 0 10px;
+    color: white;
+    display: inline-block;
+  }
+  .hero h1 .accent-sky {
+    color: var(--sky-light);
+  }
+
+  .hero-btn-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--sky);
+    color: white;
+    padding: 17px 36px;
+    border-radius: 50px;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(91,184,220,0.5);
+  }
+  .btn-primary::after {
+    content: '→';
+    transition: 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(91,184,220,0.6);
+    background: var(--main);
+    padding-right: 46px;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(5px);
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: rgba(255,255,255,0.95);
+    color: var(--main);
+    padding: 17px 36px;
+    border-radius: 50px;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    transition: 0.3s;
+    border: 2px solid white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-4px);
+    background: var(--main);
+    color: white;
+    border-color: var(--main);
+    box-shadow: 0 8px 20px rgba(59,122,87,0.4);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, -45%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  /* ===== セクション共通 ===== */
+  section { padding: 100px 20px; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--sky);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .section-label::before, .section-label::after {
+    content: '';
+    width: 30px;
+    height: 2px;
+    background: var(--sky);
+  }
+  .section-title {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--text);
+    margin-bottom: 60px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+  .section-title .accent-yellow {
+    background: linear-gradient(transparent 65%, var(--accent) 65%);
+    padding: 0 10px;
+    display: inline-block;
+  }
+
+  /* ===== ターゲット導線 ===== */
+  .targets {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .targets-bg-illust {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .targets-bg-illust.bg-1 {
+    top: 50px; left: -60px;
+    width: 250px;
+    transform: rotate(-25deg);
+    opacity: 0.35;
+  }
+  .targets-bg-illust.bg-2 {
+    bottom: 50px; right: -50px;
+    width: 220px;
+    transform: rotate(15deg);
+    opacity: 0.3;
+  }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .target-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 2px solid #f0f5f3;
+    position: relative;
+  }
+  .target-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    border-color: transparent;
+  }
+  .target-photo {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .target-photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.35));
+  }
+  .target-card:nth-child(1) .target-photo {
+    background-image: url('https://images.unsplash.com/photo-1517824806704-9040b037703b?w=800');
+  }
+  .target-card:nth-child(2) .target-photo {
+    background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=800');
+  }
+  .target-card:nth-child(3) .target-photo {
+    background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800');
+  }
+  .target-card:nth-child(4) .target-photo {
+    background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800');
+  }
+
+  .target-accent {
+    height: 5px;
+    width: 100%;
+    transition: 0.3s;
+  }
+  .target-card:nth-child(1) .target-accent { background: var(--accent); }
+  .target-card:nth-child(2) .target-accent { background: var(--sky); }
+  .target-card:nth-child(3) .target-accent { background: var(--lime); }
+  .target-card:nth-child(4) .target-accent { background: var(--main); }
+  .target-card:hover .target-accent {
+    height: 8px;
+  }
+
+  .target-num {
+    position: absolute;
+    top: 15px; left: 15px;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    z-index: 2;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  .target-card:nth-child(1) .target-num { background: var(--accent); color: var(--text); }
+  .target-card:nth-child(2) .target-num { background: var(--sky); }
+  .target-card:nth-child(3) .target-num { background: var(--lime); color: var(--text); }
+  .target-card:nth-child(4) .target-num { background: var(--main); }
+
+  .target-body {
+    padding: 25px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .target-cat {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--sky);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .target-card h3 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 10px;
+    font-weight: 900;
+    line-height: 1.5;
+  }
+  .target-card p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 22px;
+    flex: 1;
+    line-height: 1.9;
+    font-weight: 500;
+  }
+  .target-link {
+    color: var(--main);
+    font-weight: 800;
+    font-size: 13px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 3px;
+    align-self: flex-start;
+    transition: 0.3s;
+  }
+  .target-card:hover .target-link {
+    color: var(--sky);
+    border-bottom-color: var(--sky);
+    padding-right: 15px;
+  }
+
+  /* ===== NEWS ===== */
+  .news {
+    background: var(--light);
+    position: relative;
+    overflow: hidden;
+  }
+  .news-list {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+  }
+  .news-item {
+    display: grid;
+    grid-template-columns: 110px 80px 1fr auto;
+    padding: 22px 28px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: 0.3s;
+    align-items: center;
+    gap: 18px;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item:hover {
+    background: var(--light);
+  }
+  .news-date {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 13px;
+    color: var(--sky);
+    font-weight: 800;
+  }
+  .news-tag {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 11px;
+    color: var(--main);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    border: 1.5px solid var(--main);
+    padding: 4px 12px;
+    text-align: center;
+    border-radius: 20px;
+  }
+  .news-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .news-arrow {
+    font-size: 16px;
+    color: var(--sky);
+    transition: 0.3s;
+  }
+  .news-item:hover .news-arrow {
+    transform: translateX(6px);
+  }
+  .news-more {
+    text-align: center;
+    margin-top: 40px;
+  }
+  .news-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--sky);
+    padding: 13px 32px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 14px;
+    border: 2px solid var(--sky);
+    transition: 0.3s;
+  }
+  .news-more-link::after { content: '→'; transition: 0.3s; }
+  .news-more-link:hover {
+    background: var(--sky);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(91,184,220,0.3);
+  }
+  .news-more-link:hover::after { transform: translateX(5px); }
+
+  /* ===== フッター ===== */
+  footer { background: var(--text); color: white; padding: 50px 20px 20px; }
+  .footer-container { max-width: 1100px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-info h4 {
+    margin-bottom: 15px;
+    color: var(--accent);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 900;
+  }
+  .footer-info p { font-size: 13px; line-height: 1.9; color: #ccc; font-weight: 500; }
+  .footer-sns h4 {
+    margin-bottom: 15px;
+    color: var(--accent);
+    font-size: 14px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 900;
+  }
+  .sns-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .sns-btn {
+    width: 60px; height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent !important;
+    border: none; outline: none;
+    transition: 0.3s;
+  }
+  .sns-btn img {
+    width: 100%; height: 100%; object-fit: contain;
+    transition: 0.3s;
+  }
+  .sns-btn:hover img { transform: scale(1.1); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+    text-align: center; font-size: 12px; color: #888;
+  }
+
+  .pagetop {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--sky); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 5px 15px rgba(91,184,220,0.3);
+    transition: 0.3s; z-index: 100;
+  }
+  .pagetop:hover {
+    background: var(--main);
+    transform: translateY(-5px);
+  }
+
+  /* ===== レスポンシブ：タブレット ===== */
+  @media (max-width: 1024px) {
+    .target-grid { grid-template-columns: repeat(2, 1fr); }
+    .target-photo { height: 160px; }
+    .target-card h3 { font-size: 17px; }
+  }
+
+  /* ===== レスポンシブ：スマホ ===== */
+  @media (max-width: 600px) {
+    header { padding: 12px 15px; }
+    .logo img { height: 40px; }
+        /* スマホ：キャッチコピーの位置を上に */
+    .hero-center {
+      top: 50%;
+    }
+    nav ul {
+      display: none; position: absolute; top: 100%; left: 0; width: 100%;
+      background: white; flex-direction: column; padding: 20px; gap: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    nav ul.open { display: flex; }
+    .menu-toggle { display: block; }
+
+    /* ヒロー：スマホでは縦3段＋ヘッダーとの空白なし */
+        .hero {
+      margin-top: 0;
+      padding-top: 65px;
+      height: 55vh;
+      min-height: 420px;
+      max-height: 600px;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+    .hero-column {
+      min-height: 0px;
+    }
+
+    /* スマホ用：ラベルを縦書きで端に配置 */
+    .hero-column-label {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      top: 50%;
+      transform: translateY(-50%);
+      left: auto;
+      right: 20px;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+    }
+
+    /* ===== レスポンシブ：スマホ ===== */
+  @media (max-width: 600px) {
+    header { padding: 12px 15px; }
+    .logo img { height: 40px; }
+    nav ul {
+      display: none; position: absolute; top: 100%; left: 0; width: 100%;
+      background: white; flex-direction: column; padding: 20px; gap: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    nav ul.open { display: flex; }
+    .menu-toggle { display: block; }
+
+    /* ヒロー：画面ほぼ全体に */
+    .hero {
+      margin-top: 0;
+      padding-top: 65px;
+      height: 95vh;
+      min-height: 600px;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+    }
+    .hero-column {
+      min-height: 0;
+    }
+
+    /* スマホ用：ラベルを縦書きで端に配置 */
+    .hero-column-label {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      top: 50%;
+      transform: translateY(-50%);
+      left: auto;
+      right: 20px;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+    }
+
+    /* スマホ：キャッチコピー */
+    .hero-center {
+      max-width: 100%;
+      padding: 0 30px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 10vw, 56px);
+      margin-bottom: 70px;
+      line-height: 1.6;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-btn-group {
+      gap: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 12px 22px;
+      font-size: 13px;
+    }
+
+    .targets-bg-illust.bg-1 { width: 180px; top: 10px; left: -40px; }
+    .targets-bg-illust.bg-2 { width: 160px; bottom: 10px; right: -30px; }
+
+    section { padding: 65px 15px; }
+
+    /* ★ ターゲットカード：1列×4行＋横長レイアウト */
+    .target-grid { grid-template-columns: 1fr; gap: 24px; }
+    .target-card {
+      flex-direction: row;
+      border-radius: 18px;
+      min-height: 140px;
+    }
+    .target-photo {
+      height: auto;
+      width: 40%;
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+    .target-accent {
+      display: none;
+    }
+    .target-body {
+      padding: 18px 18px;
+      flex: 1;
+    }
+    .target-card h3 { font-size: 16px; margin-bottom: 8px; line-height: 1.4; }
+    .target-card p { font-size: 13px; margin-bottom: 12px; line-height: 1.7; }
+    .target-cat { font-size: 11px; margin-bottom: 6px; letter-spacing: 0.15em; }
+    .target-link { font-size: 13px; }
+    .target-num { width: 32px; height: 32px; font-size: 13px; top: 10px; left: 10px; }
+
+    .news-item {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 18px 22px;
+    }
+    .news-tag { justify-self: start; }
+    .news-arrow { display: none; }
+    .news-title { font-size: 14px; }
+
+    .footer-top { grid-template-columns: 1fr; gap: 25px; }
+    .sns-row { justify-content: space-around; gap: 8px; }
+    .sns-btn { width: 55px; height: 55px; }
+    .pagetop { width: 42px; height: 42px; font-size: 18px; bottom: 20px; right: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      height: 95vh;
+      min-height: 550px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .hero-btn-group {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 11px 18px;
+      font-size: 12px;
+    }
+    .btn-primary::after { display: none; }
+    .target-photo { min-width: 120px; width: 38%; height: auto; }
+    .target-card h3 { font-size: 15px; }
+    .target-card p { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="naturecore_top.html">
+      <img src="images/logo.png" alt="NPO法人 Naturecore">
+    </a>
+  </div>
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#">活動内容</a></li>
+      <li><a href="https://naturecore.one/about-us/">法人紹介</a></li>
+      <li><a href="https://naturecore.one/photos/">ギャラリー</a></li>
+      <li><a href="#">お知らせ</a></li>
+      <li><a href="https://naturecore.one/contact/" class="nav-cta">お問合せ</a></li>
+    </ul>
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<!-- ============================================ -->
+<!-- ヒーロー（3分割スライドショー）              -->
+<!-- ============================================ -->
+<section class="hero">
+
+  <!-- 左カラム：こどもキャンプ -->
+  <div class="hero-column" id="heroCol1">
+    <div class="hero-column-slide active" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1444930694458-01babe71870e?w=1200');"></div>
+    <div class="hero-column-label">こどもキャンプ</div>
+  </div>
+
+  <!-- 中央カラム：プレーパーク -->
+  <div class="hero-column" id="heroCol2">
+    <div class="hero-column-slide active" style="background-image: url('https://images.unsplash.com/photo-1597149959332-0ce6cd1b8c34?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1517242810446-cc8951b2be40?w=1200');"></div>
+    <div class="hero-column-label">プレーパーク</div>
+  </div>
+
+  <!-- 右カラム：自然体験 -->
+  <div class="hero-column" id="heroCol3">
+    <div class="hero-column-slide active" style="background-image: url('https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1551966775-a4ddc8df052b?w=1200');"></div>
+    <div class="hero-column-slide" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200');"></div>
+    <div class="hero-column-label">自然体験</div>
+  </div>
+
+  <!-- 中央に重ねるキャッチコピー -->
+  <div class="hero-center">
+    <div class="hero-inner">
+      <h1>
+        おもろいことは<br>
+        <span class="accent-yellow">ジブン</span>で<span class="accent-sky">つくる</span>
+      </h1>
+      <div class="hero-btn-group">
+        <a href="https://naturecore.one/summercamp2026/" class="btn-primary">キャンプに申し込む</a>
+        <a href="#targets" class="btn-secondary">活動を見る</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ターゲット導線 -->
+<section class="targets" id="targets">
+
+  <svg class="targets-bg-illust bg-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50,10 Q15,30 20,70 Q25,90 50,90 Q75,90 80,70 Q85,30 50,10 Z" fill="#B8DB7A"/>
+    <path d="M50,15 L50,85" stroke="#7BB661" stroke-width="2" fill="none"/>
+    <path d="M50,30 Q35,35 30,45 M50,45 Q35,50 30,60 M50,60 Q35,65 32,73" stroke="#7BB661" stroke-width="1.5" fill="none"/>
+  </svg>
+  <svg class="targets-bg-illust bg-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20,80 Q10,40 50,20 Q90,40 80,80 Q50,95 20,80 Z" fill="#C5E063"/>
+    <path d="M30,75 Q50,50 75,30" stroke="#7BB661" stroke-width="2" fill="none"/>
+  </svg>
+
+  <div class="container">
+    <div class="section-label">For You</div>
+    <h2 class="section-title">
+      清流王国・郡上で<br class="sp-only"><span class="accent-yellow">とびきり</span>の体験を。
+    </h2>
+    <div class="target-grid">
+      <a href="camp.html" class="target-card">
+        <div class="target-photo">
+          <div class="target-num">01</div>
+        </div>
+        <div class="target-accent"></div>
+        <div class="target-body">
+          <div class="target-cat">こどもキャンプ</div>
+          <h3>こどもキャンプ</h3>
+          <p>清流王国・郡上で過ごす夏休み。仲間と挑戦し、自然のなかで成長する数日間。</p>
+          <span class="target-link">詳しく見る →</span>
+        </div>
+      </a>
+      <a href="playpark.html" class="target-card">
+        <div class="target-photo">
+          <div class="target-num">02</div>
+        </div>
+        <div class="target-accent"></div>
+        <div class="target-body">
+          <div class="target-cat">プレーパーク</div>
+          <h3>プレーパーク</h3>
+          <p>"やってみたい"を大切にする、自由な遊び場。次回開催情報や出張依頼はこちら。</p>
+          <span class="target-link">詳しく見る →</span>
+        </div>
+      </a>
+      <a href="school.html" class="target-card">
+        <div class="target-photo">
+          <div class="target-num">03</div>
+        </div>
+        <div class="target-accent"></div>
+        <div class="target-body">
+          <div class="target-cat">学校・団体様</div>
+          <h3>学校関係者の方へ</h3>
+          <p>学校・団体様向けの自然体験プログラム。出張授業や校外学習のご相談を承ります。</p>
+          <span class="target-link">詳しく見る →</span>
+        </div>
+      </a>
+      <a href="staff.html" class="target-card">
+        <div class="target-photo">
+          <div class="target-num">04</div>
+        </div>
+        <div class="target-accent"></div>
+        <div class="target-body">
+          <div class="target-cat">スタッフ募集</div>
+          <h3>スタッフ・ボランティア募集</h3>
+          <p>子どもたちと自然のなかで遊ぶ仲間を募集中。あなたの"あそび心"を活かしませんか。</p>
+          <span class="target-link">詳しく見る →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news">
+  <div class="container">
+    <div class="section-label">お知らせ</div>
+    <h2 class="section-title">最新の<span class="accent-yellow">お知らせ</span></h2>
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <div class="news-date">2026.05.19</div>
+        <div class="news-tag">募集</div>
+        <div class="news-title">2026清流王国郡上・夏休みこどもキャンプ募集受付中！</div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">2026.04.02</div>
+        <div class="news-tag">予定</div>
+        <div class="news-title">2026清流王国郡上・夏休みこどもキャンプの日程について</div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">2026.03.02</div>
+        <div class="news-tag">報告</div>
+        <div class="news-title">参加者様からのアンケートまとめ</div>
+      </a>
+    </div>
+    <div class="news-more">
+      <a href="#" class="news-more-link">すべて見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-info">
+        <h4>NPO法人 Naturecore</h4>
+        <p>
+          自然の中であそぶ楽しさを体感しながら、あそび心で人と自然をつなぐ。<br>
+          清流王国・郡上を拠点に活動しています。
+        </p>
+      </div>
+      <div class="footer-sns">
+        <h4>SNS / BLOG</h4>
+        <div class="sns-row">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook">
+            <img src="images/facebook.png" alt="Facebook">
+          </a>
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram">
+            <img src="images/instagram.png" alt="Instagram">
+          </a>
+          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE">
+            <img src="images/line.png" alt="LINE">
+          </a>
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog">
+            <img src="images/blog.png" alt="Blog">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 NPO法人 Naturecore. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="pagetop">↑</a>
+
+<script>
+  // ========== 3カラム独立スライドショー制御 ==========
+  function setupColumnSlideshow(columnId, interval, startDelay) {
+    const column = document.getElementById(columnId);
+    const slides = column.querySelectorAll('.hero-column-slide');
+    let current = 0;
+
+    setTimeout(() => {
+      setInterval(() => {
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+      }, interval);
+    }, startDelay);
+  }
+
+  setupColumnSlideshow('heroCol1', 5000, 0);
+  setupColumnSlideshow('heroCol2', 5000, 1700);
+  setupColumnSlideshow('heroCol3', 5000, 3400);
+
+  // ========== セクションのフェードイン ==========
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(sec => {
+    sec.style.opacity = '0';
+    sec.style.transform = 'translateY(30px)';
+    sec.style.transition = 'all 0.8s ease';
+    observer.observe(sec);
+  });
+  document.querySelector('.hero').style.opacity = '1';
+  document.querySelector('.hero').style.transform = 'none';
+</script>
+
+</body>
+</html>
+
