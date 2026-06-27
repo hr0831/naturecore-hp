@@ -1139,6 +1139,37 @@
   /* ===== レスポンシブ：スマホ ===== */
   @media (max-width: 768px) {
     .hero { margin-top: 60px; }
+
+    /* ===== スマホ：ハンバーガーメニュー ===== */
+    header { padding: 12px 18px; }
+    .menu-toggle { display: block; line-height: 1; }
+    #navMenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 8px 0;
+    }
+    #navMenu.open { display: flex; }
+    #navMenu li { width: 100%; }
+    #navMenu a:not(.nav-cta) {
+      display: block;
+      padding: 14px 24px;
+      font-size: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    #navMenu .nav-cta {
+      display: block;
+      margin: 12px 24px 6px;
+      text-align: center;
+    }
 .page-header { min-height: 240px; padding: 50px 18px; }
 .page-header-tag { font-size: 12px; padding: 6px 18px; margin-bottom: 14px; }
 .page-header h1 { font-size: 22px; line-height: 1.5; }
@@ -1854,6 +1885,15 @@
 </footer>
 
 <a href="#" class="pagetop">↑</a>
+
+<script>
+  // スマホのハンバーガーメニュー：リンクを選んだら自動で閉じる
+  document.querySelectorAll('#navMenu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('navMenu').classList.remove('open');
+    });
+  });
+</script>
 
 </body>
 </html>
