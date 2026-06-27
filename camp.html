@@ -256,7 +256,7 @@
   /* ===== YouTube埋め込み ===== */
   .video-section { background: var(--base); text-align: center; }
   .video-wrapper {
-    max-width: 900px;
+    max-width: 560px;
     margin: 0 auto;
     position: relative;
     padding-bottom: 56.25%;
@@ -272,6 +272,24 @@
     height: 100%;
     border: 0;
   }
+
+  /* ===== ラインアイコン（絵文字置き換え） ===== */
+  .ico {
+    width: 1.15em; height: 1.15em;
+    vertical-align: -0.18em;
+    margin-right: 0.35em;
+    fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .values-tag .ico, .info-label .ico, .feature-icon .ico { margin-right: 0; }
+  .values-tag .ico { color: var(--mountain); }
+  .feature-icon .ico { width: 42px; height: 42px; stroke-width: 1.8; }
+  .feature-item:nth-child(1) .feature-icon { color: var(--river); }
+  .feature-item:nth-child(2) .feature-icon { color: var(--mountain); }
+  .feature-item:nth-child(3) .feature-icon { color: var(--sun-deep); }
+  .feature-item:nth-child(4) .feature-icon { color: var(--berry); }
+  .feature-item:nth-child(5) .feature-icon { color: var(--river-deep); }
 
   /* ===== 大切にしていること ===== */
   .values { background: var(--white); }
@@ -1262,7 +1280,7 @@
           集合地から解散まで、ずっとネイチャーコアのスタッフがこどもたちをサポートします。
         </p>
         <div class="about-highlight">
-          <h4>💡 プログラムはこどもが選ぶ</h4>
+          <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M6 9a6 6 0 1 1 10.7 3.7c-.8.9-1.5 1.6-1.7 2.8V16H9v-.5c-.2-1.2-.9-1.9-1.7-2.8A6 6 0 0 1 6 9z"/></svg>プログラムはこどもが選ぶ</h4>
           <p>
             キャンプのプログラムは決まっていません。
             当日、初めて出会ったこどもたちとスタッフが一緒にプログラムを考えて、
@@ -1314,21 +1332,21 @@
 
     <div class="values-blocks">
       <div class="values-block">
-        <h3>💛 大切にする3つの心</h3>
+        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1A5.5 5.5 0 0 0 20.8 4.6z"/></svg>大切にする3つの心</h3>
         <div class="values-tags">
-          <span class="values-tag">💡 生み出す心</span>
-          <span class="values-tag">🎉 楽しむ心</span>
-          <span class="values-tag">🤝 分かち合う心</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M6 9a6 6 0 1 1 10.7 3.7c-.8.9-1.5 1.6-1.7 2.8V16H9v-.5c-.2-1.2-.9-1.9-1.7-2.8A6 6 0 0 1 6 9z"/></svg>生み出す心</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 9.3 16.5 14 18.3 21 12 17.3 5.7 21 7.5 14 2 9.3 9 9 12 2"/></svg>楽しむ心</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>分かち合う心</span>
         </div>
       </div>
       <div class="values-block mountain">
-        <h3>🌱 育む5つの力＋郷土愛</h3>
+        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>育む5つの力＋郷土愛</h3>
         <div class="values-tags">
-          <span class="values-tag">🌱 自立力</span>
-          <span class="values-tag">🛡️ 危機管理能力</span>
-          <span class="values-tag">👂 聞く力</span>
-          <span class="values-tag">🚀 チャレンジ力</span>
-          <span class="values-tag">💬 コミュニケーション能力</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>自立力</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>危機管理能力</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 9.5a3 3 0 0 1-6 0"/><path d="M9 8.5a3 3 0 1 1 6 0c0 2-2 2.5-2 4"/></svg>聞く力</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>チャレンジ力</span>
+          <span class="values-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>コミュニケーション能力</span>
         </div>
       </div>
     </div>
@@ -1342,23 +1360,23 @@
     <p class="section-subtitle">郡上ならではの良さ</p>
     <div class="features-grid">
       <div class="feature-item">
-        <div class="feature-icon">🏞️</div>
+        <div class="feature-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
         <h4>郡上の大自然で遊ぶ</h4>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">🎨</div>
+        <div class="feature-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17" cy="11" r="1.2"/><circle cx="8.5" cy="6.5" r="1.2"/><circle cx="6.5" cy="11" r="1.2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.4-.7-.4-1.1a1.7 1.7 0 0 1 1.7-1.7H16c3 0 5.5-2.5 5.5-5.5C21.5 6 17.5 2 12 2z"/></svg></div>
         <h4>自分たちで遊びを作る</h4>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">💭</div>
+        <div class="feature-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
         <h4>振り返りの時間</h4>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">😄</div>
+        <div class="feature-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9" y2="9"/><line x1="15" y1="9" x2="15" y2="9"/></svg></div>
         <h4>面白く頼りになるスタッフ</h4>
       </div>
       <div class="feature-item">
-        <div class="feature-icon">📸</div>
+        <div class="feature-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <h4>キャンプ写真無料！！</h4>
       </div>
     </div>
@@ -1428,7 +1446,7 @@
 <section class="sponsor">
   <div class="container">
     <div class="sponsor-box">
-      <h3>📜 後援</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>後援</h3>
       <p>
         岐阜県教育委員会／大垣市教育委員会／美濃市教育委員会／羽島市教育委員会／
         尾張旭市教育委員会／瑞穂市教育委員会／美濃加茂市教育委員会／郡上市教育委員会／
@@ -1448,20 +1466,20 @@
 
     <div class="info-table">
       <div class="info-row">
-        <div class="info-label"><span class="icon">👦</span>参加対象</div>
+        <div class="info-label"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>参加対象</div>
         <div class="info-value">
           小学1年生〜中学3年生
         </div>
       </div>
       <div class="info-row">
-        <div class="info-label"><span class="icon">👥</span>定員</div>
+        <div class="info-label"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>定員</div>
         <div class="info-value">
           2泊3日・3泊4日：45名様／催行最少人員30名
           <span class="sub">定員を超えた場合は、抽選となります。</span>
         </div>
       </div>
       <div class="info-row">
-        <div class="info-label"><span class="icon">🚌</span>参加形態</div>
+        <div class="info-label"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>参加形態</div>
         <div class="info-value">
           こどもだけで参加
           <span class="sub">集合地から当法人のスタッフが同行し、全行程を引率します。<br>※添乗員は同行しません。</span>
@@ -1470,11 +1488,11 @@
         </div>
       </div>
       <div class="info-row">
-        <div class="info-label"><span class="icon">📍</span>実施場所</div>
+        <div class="info-label"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>実施場所</div>
         <div class="info-value">岐阜県 郡上市 八幡町</div>
       </div>
       <div class="info-row">
-        <div class="info-label"><span class="icon">🏕️</span>宿泊地</div>
+        <div class="info-label"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></span>宿泊地</div>
         <div class="info-value">
           郡上八幡憩いの家 周辺
           <span class="sub">テント泊・寝袋で寝ます。</span>
@@ -1491,7 +1509,7 @@
     <p class="section-subtitle">A〜D日程＋現地集合からお選びいただけます</p>
 
     <div style="text-align:center;">
-      <p class="schedule-update">📅 6/2 10:30 現在</p>
+      <p class="schedule-update"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>6/2 10:30 現在</p>
     </div>
 
     <div class="schedule-legend">
@@ -1588,7 +1606,7 @@
     </div>
 
     <div class="local-meeting">
-      <h4>📍 現地集合</h4>
+      <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>現地集合</h4>
       <p>
         2泊3日・3泊4日：ベイホックトラベル・現地集合<br>
         <strong>11:30集合／14:30頃 解散</strong><br>
@@ -1722,7 +1740,7 @@
 
     <div class="how-to-table">
       <div class="how-to-header">
-        📱 WEBのみお申込み受付いたします
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>WEBのみお申込み受付いたします
       </div>
       <div class="how-to-body">
         <p>
@@ -1730,12 +1748,12 @@
           またはチラシ記載の申込書を記入の上、封筒で㈱ベイホックトラベルまで郵送（第一次募集のみ）でお申し込みください。
         </p>
         <div class="important">
-          📌 件名に「こどもキャンプのお問い合わせ」・内容に『参加（希望）コース・申込保護者氏名』を必ずご記入の上、お問い合わせください。
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>件名に「こどもキャンプのお問い合わせ」・内容に『参加（希望）コース・申込保護者氏名』を必ずご記入の上、お問い合わせください。
         </div>
         <div class="download-links">
-          <a href="#" class="download-link">📄 旅行条件書PDF</a>
-          <a href="#" class="download-link">📄 こどもキャンプ募集チラシPDF</a>
-          <a href="#" class="download-link">📝 こどもキャンプお申込みフォーム</a>
+          <a href="#" class="download-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>旅行条件書PDF</a>
+          <a href="#" class="download-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>こどもキャンプ募集チラシPDF</a>
+          <a href="#" class="download-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>こどもキャンプお申込みフォーム</a>
         </div>
       </div>
     </div>
@@ -1751,16 +1769,16 @@
     <div class="contact-grid">
       <div class="contact-table">
         <div class="contact-table-header">
-          🎫 旅行のお申込み・お問合せ
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><line x1="13" y1="5" x2="13" y2="7"/><line x1="13" y1="11" x2="13" y2="13"/><line x1="13" y1="17" x2="13" y2="19"/></svg>旅行のお申込み・お問合せ
         </div>
         <div class="contact-table-role">
           日程・料金・キャンセル等
         </div>
         <div class="contact-table-body">
           <div class="contact-org">㈱ベイホックトラベル</div>
-          <div class="contact-tel">📞 050-3746-5669</div>
+          <div class="contact-tel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>050-3746-5669</div>
           <div class="contact-hours">受付：10:00〜17:00（土日祝除く）</div>
-          <div class="contact-mail">📧 info※beihokku.jp</div>
+          <div class="contact-mail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>info※beihokku.jp</div>
           <div class="contact-note">
             ※を＠に変えてください<br>
             件名に「こどもキャンプのお問い合わせ」と明記
@@ -1770,16 +1788,16 @@
 
       <div class="contact-table">
         <div class="contact-table-header">
-          🏕️ プログラム内容・現地の様子
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>プログラム内容・現地の様子
         </div>
         <div class="contact-table-role">
           活動内容・キャンプの様子について
         </div>
         <div class="contact-table-body">
           <div class="contact-org">NPO法人 NATURECORE（ネイチャーコア）</div>
-          <div class="contact-tel">📞 ―</div>
+          <div class="contact-tel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>―</div>
           <div class="contact-hours">受付：平日10:00〜17:00（土日祝除く）<br>FAX：050-3606-0236</div>
-          <div class="contact-mail">📋 Naturecore お問合せフォーム</div>
+          <div class="contact-mail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>Naturecore お問合せフォーム</div>
           <div class="contact-note">
             件名に「こどもキャンプのお問い合わせ」と明記
           </div>
