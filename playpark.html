@@ -4,242 +4,351 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>遊び場を呼ぶ・協賛する | NPO法人 Naturecore</title>
+<meta name="description" content="移動式冒険防災あそび場『郡上プレーパーク』を、あなたの街のイベント・学校行事へ。協賛企業・団体も募集しています。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif;
-    color: #3A2E1F; background: #FAF7F0; line-height: 1.8;
+    font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'メイリオ', Meiryo, sans-serif;
+    color: #2C3E33; background: #FAFBF8; line-height: 1.9;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   img { max-width: 100%; height: auto; display: block; }
   a { color: inherit; text-decoration: none; transition: 0.3s; }
   ul { list-style: none; }
+  ::selection { background: #F4C95D; color: #2C3E33; }
 
   :root {
-    --main: #3B7A57; --sub: #A8D5BA; --accent: #F4C95D;
-    --base: #FAF7F0; --text: #3A2E1F; --white: #FFFFFF;
-    --warm: #FFF8E7;
+    --river: #4A90B8;
+    --river-deep: #2E6B8E;
+    --mountain: #6B8E5A;
+    --mountain-deep: #55744A;
+    --sun: #F4C95D;
+    --sun-deep: #E8AC3D;
+    --earth: #E8DCC4;
+    --berry: #C97B5F;
+    --base: #FAFBF8;
+    --text: #2C3E33;
+    --gray: #6B7568;
+    --white: #FFFFFF;
+    --border: #C8D4D0;
   }
 
+  h1, h2, h3, h4 {
+    font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'ヒラギノ丸ゴ ProN W4', sans-serif;
+  }
+
+  /* ===== ラインアイコン ===== */
+  .ico {
+    width: 1.15em; height: 1.15em;
+    vertical-align: -0.18em;
+    margin-right: 0.35em;
+    fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* ===== ヘッダー ===== */
   header {
     position: fixed; top: 0; left: 0; width: 100%;
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(15px);
+    box-shadow: 0 1px 10px rgba(0,0,0,0.04);
     z-index: 1000; padding: 15px 30px;
     display: flex; justify-content: space-between; align-items: center;
   }
-  .logo { display: flex; align-items: center; }
   .logo a { display: flex; align-items: center; }
-  .logo img { height: 50px; width: auto; display: block; transition: 0.3s; }
-  .logo a:hover img { opacity: 0.8; }
-  nav ul { display: flex; gap: 25px; align-items: center; }
-  nav a { color: var(--text); font-weight: 500; font-size: 15px; }
-  nav a:hover { color: var(--main); }
+  .logo img { height: 50px; width: auto; }
+  nav ul { display: flex; gap: 20px; align-items: center; }
+  nav a { color: var(--text); font-weight: 600; font-size: 14px; }
+  nav a:hover { color: var(--mountain); }
+  nav a.current { color: var(--mountain); }
   .nav-cta {
-    background: var(--accent); color: var(--text) !important;
-    padding: 10px 20px; border-radius: 30px; font-weight: bold;
+    background: var(--mountain); color: white !important;
+    padding: 10px 22px; border-radius: 30px; font-weight: bold;
+    transition: 0.3s;
   }
-  .nav-cta:hover { background: var(--main); color: white !important; }
-  .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--main); }
+  .nav-cta:hover {
+    background: var(--mountain-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107,142,90,0.3);
+  }
+  .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--mountain); }
 
-  .page-hero {
-    margin-top: 70px; height: 350px;
-    background: linear-gradient(135deg, rgba(244,201,93,0.45), rgba(59,122,87,0.55)),
-                url('https://images.unsplash.com/photo-1597149959332-0ce6cd1b8c34?w=1600') center/cover;
-    display: flex; align-items: center; justify-content: center;
-    color: white; text-align: center;
+  /* ===== ページヘッダー ===== */
+  .page-header {
+    margin-top: 80px;
+    padding: 72px 24px 64px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 12% 20%, rgba(244,201,93,0.22), transparent 42%),
+      radial-gradient(circle at 88% 75%, rgba(201,123,95,0.14), transparent 45%),
+      linear-gradient(160deg, #FDF9EE 0%, #F6F1E2 100%);
+    position: relative;
+    overflow: hidden;
   }
-  .page-hero h1 {
-    font-size: clamp(26px, 4vw, 40px); font-weight: bold;
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.5); letter-spacing: 0.08em;
-    margin-bottom: 10px;
+  .page-header-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--sun-deep); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.28em; margin-bottom: 16px;
   }
-  .page-hero p {
-    font-size: clamp(13px, 1.5vw, 16px);
-    text-shadow: 1px 1px 5px rgba(0,0,0,0.5); letter-spacing: 0.2em;
+  .page-header-eyebrow::before,
+  .page-header-eyebrow::after {
+    content: ''; width: 26px; height: 1px; background: currentColor; opacity: 0.55;
+  }
+  .page-header h1 {
+    font-size: clamp(26px, 4vw, 40px); font-weight: 900;
+    letter-spacing: 0.06em; color: var(--text);
   }
 
+  /* ===== パンくず ===== */
   .breadcrumb {
-    background: white; padding: 15px 30px; font-size: 13px; color: #888;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    background: white; padding: 13px 30px; font-size: 12px; color: var(--gray);
+    border-bottom: 1px solid rgba(200,212,208,0.4);
   }
-  .breadcrumb a { color: var(--main); }
+  .breadcrumb a { color: var(--mountain); }
+  .breadcrumb a:hover { text-decoration: underline; }
   .breadcrumb-container { max-width: 1100px; margin: 0 auto; }
 
-  section { padding: 80px 20px; }
+  /* ===== 共通 ===== */
+  section { padding: 90px 20px; }
   .container { max-width: 1000px; margin: 0 auto; }
   .section-title {
-    text-align: center; font-size: clamp(24px, 3.5vw, 34px);
-    color: var(--main); margin-bottom: 15px; font-weight: bold;
+    text-align: center;
+    font-size: clamp(24px, 3.5vw, 32px);
+    color: var(--text);
+    margin-bottom: 14px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .section-title .marker {
+    background: var(--sun);
+    padding: 2px 14px;
+    border-radius: 8px;
+    display: inline-block;
   }
   .section-subtitle {
-    text-align: center; color: #888; margin-bottom: 50px; font-size: 14px;
-    letter-spacing: 0.2em;
+    text-align: center;
+    color: var(--mountain);
+    margin-bottom: 54px;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    font-weight: 600;
   }
+  .section-subtitle::before { content: '― '; }
+  .section-subtitle::after { content: ' ―'; }
 
-  /* メッセージ */
-  .message { background: var(--warm); }
+  /* ===== メッセージ ===== */
+  .message { background: var(--white); }
   .message-box {
-    max-width: 750px; margin: 0 auto; text-align: center;
-    background: white; padding: 50px 30px; border-radius: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05); position: relative;
+    max-width: 720px; margin: 0 auto; text-align: center;
   }
-  .message-box::before {
-    content: '🌱'; font-size: 40px; position: absolute;
-    top: -25px; left: 50%; transform: translateX(-50%);
-    background: var(--accent); width: 60px; height: 60px;
-    border-radius: 50%; display: flex; align-items: center;
-    justify-content: center;
+  .message-box .leaf {
+    width: 44px; height: 44px; margin: 0 auto 22px;
+    border-radius: 50%; background: rgba(107,142,90,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--mountain);
   }
+  .message-box .leaf .ico { width: 22px; height: 22px; margin: 0; }
   .message-box h3 {
-    color: var(--main); font-size: clamp(20px, 2.5vw, 26px);
-    margin: 20px 0; font-weight: bold;
+    color: var(--text); font-size: clamp(20px, 2.6vw, 26px);
+    margin-bottom: 26px; font-weight: 900; letter-spacing: 0.04em;
   }
-  .message-box p { font-size: 16px; line-height: 2; color: #555; }
+  .message-box p { font-size: 16px; line-height: 2.3; color: var(--gray); }
 
-  /* カー紹介 */
-  .car { background: var(--white); }
+  /* ===== プレイパーク号 ===== */
+  .car { background: var(--base); }
   .car-content {
-    max-width: 900px; margin: 0 auto;
-    background: var(--base); border-radius: 25px;
-    padding: 50px 40px; border: 2px dashed var(--sub);
-  }
-  .car-content h3 {
-    color: var(--main); font-size: clamp(20px, 2.5vw, 26px);
-    margin-bottom: 20px; text-align: center; font-weight: bold;
+    max-width: 860px; margin: 0 auto;
+    background: white; border-radius: 20px;
+    padding: 52px 48px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(44,62,51,0.05);
   }
   .car-content .tag {
-    display: inline-block; background: var(--accent); color: var(--text);
-    padding: 5px 15px; border-radius: 20px; font-size: 12px;
-    font-weight: bold; margin-bottom: 15px;
+    display: inline-flex; align-items: center;
+    background: rgba(244,201,93,0.25); color: var(--text);
+    padding: 6px 16px; border-radius: 20px; font-size: 12px;
+    font-weight: 700; margin-bottom: 18px;
   }
-  .car-content p { font-size: 15px; line-height: 2; color: #555; margin-bottom: 15px; }
+  .car-content .tag .ico { color: var(--sun-deep); }
+  .car-content h3 {
+    color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
+    margin-bottom: 20px; font-weight: 900;
+  }
+  .car-content p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
+  .car-content p strong { color: var(--text); }
   .car-highlight {
-    background: var(--warm); padding: 20px 25px;
-    border-left: 5px solid var(--accent); border-radius: 8px;
-    margin-top: 20px; color: var(--main); font-weight: 500;
+    background: rgba(107,142,90,0.07);
+    padding: 20px 26px;
+    border-left: 4px solid var(--mountain);
+    border-radius: 0 10px 10px 0;
+    margin-top: 24px;
+    color: var(--mountain-deep); font-weight: 600; font-size: 15px;
   }
+  .car-highlight .ico { color: var(--mountain); }
 
-  /* 呼ぶ */
-  .invite { background: var(--base); }
+  /* ===== 呼ぶ ===== */
+  .invite { background: var(--white); }
   .invite-box {
-    max-width: 800px; margin: 0 auto; background: white;
-    border-radius: 25px; padding: 50px 40px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    border-top: 8px solid var(--accent);
+    max-width: 860px; margin: 0 auto;
+    background: var(--base);
+    border-radius: 20px; padding: 52px 48px;
+    border: 1px solid var(--border);
   }
   .invite-box h3 {
-    color: var(--main); font-size: clamp(20px, 2.5vw, 26px);
-    margin-bottom: 20px; font-weight: bold; text-align: center;
+    color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
+    margin-bottom: 22px; font-weight: 900; text-align: center;
   }
-  .invite-box p { font-size: 15px; line-height: 2; color: #555; margin-bottom: 15px; }
+  .invite-box h3 .ico { color: var(--mountain); }
+  .invite-box p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
+  .invite-box p strong { color: var(--text); }
+  .invite-note {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 26px; margin-top: 8px;
+  }
+  .invite-note p {
+    color: var(--mountain-deep); font-weight: 600; font-size: 14px;
+    margin: 0; display: flex; align-items: baseline; line-height: 2;
+  }
+  .invite-note p .ico { color: var(--mountain); position: relative; top: 2px; }
   .invite-features {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    margin-top: 30px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    margin-top: 32px;
   }
   .feature-item {
-    text-align: center; background: var(--warm); padding: 25px 15px;
-    border-radius: 15px;
+    text-align: center; background: white; padding: 28px 16px;
+    border-radius: 16px; border: 1px solid var(--border);
+    border-top: 4px solid var(--sun);
+    transition: 0.3s;
   }
-  .feature-item .icon { font-size: 35px; margin-bottom: 10px; }
-  .feature-item p { font-size: 13px; color: #666; line-height: 1.6; margin: 0; }
+  .feature-item:nth-child(2) { border-top-color: var(--river); }
+  .feature-item:nth-child(3) { border-top-color: var(--mountain); }
+  .feature-item:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(44,62,51,0.08); }
+  .feature-item .f-icon { margin-bottom: 12px; color: var(--sun-deep); }
+  .feature-item:nth-child(2) .f-icon { color: var(--river); }
+  .feature-item:nth-child(3) .f-icon { color: var(--mountain); }
+  .feature-item .f-icon .ico { width: 34px; height: 34px; margin: 0; stroke-width: 1.8; }
+  .feature-item p { font-size: 13px; color: var(--gray); line-height: 1.7; margin: 0; }
+  .feature-item p strong { color: var(--text); font-size: 14px; }
 
-  /* 実績 */
-  .results { background: var(--white); }
+  /* ===== 実績 ===== */
+  .results { background: var(--base); }
   .results-intro {
-    text-align: center; color: #666; max-width: 600px;
-    margin: 0 auto 40px; font-size: 14px;
+    text-align: center; color: var(--gray); max-width: 600px;
+    margin: -28px auto 44px; font-size: 14px;
   }
   .results-list {
-    max-width: 800px; margin: 0 auto; background: var(--base);
-    border-radius: 20px; padding: 30px 40px;
+    max-width: 780px; margin: 0 auto;
+    background: white; border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 14px 40px;
   }
-   .result-row {
-    display: flex; align-items: flex-start; gap: 20px;
-    padding: 18px 0; border-bottom: 1px dashed #ddd;
+  .result-row {
+    display: flex; align-items: baseline; gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(200,212,208,0.45);
   }
   .result-row:last-child { border-bottom: none; }
   .result-date {
-    flex-shrink: 0; min-width: 100px; color: var(--main);
-    font-weight: bold; font-size: 13px;
+    flex-shrink: 0; min-width: 96px; color: var(--mountain);
+    font-weight: 700; font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
-  .result-info { flex: 1; font-size: 14px; color: #555; }
-  .result-info .place { font-weight: bold; color: var(--text); display: block; margin-bottom: 3px; }
+  .result-info { flex: 1; font-size: 14px; color: var(--gray); }
+  .result-info .place { font-weight: 700; color: var(--text); display: block; margin-bottom: 2px; }
   .result-info .visitors {
-    display: inline-block; background: var(--sub); color: var(--main);
-    padding: 2px 10px; border-radius: 12px; font-size: 11px;
-    font-weight: bold; margin-top: 5px;
+    display: inline-block;
+    border: 1px solid var(--mountain);
+    color: var(--mountain-deep);
+    padding: 1px 12px; border-radius: 12px; font-size: 11px;
+    font-weight: 700; margin-top: 6px;
   }
 
-  /* 協賛 */
-  .sponsor {
-    background: linear-gradient(135deg, var(--warm), var(--base));
-  }
+  /* ===== 協賛 ===== */
+  .sponsor { background: var(--white); }
   .sponsor-box {
-    max-width: 850px; margin: 0 auto; background: white;
-    border-radius: 25px; padding: 50px 40px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    border-top: 8px solid var(--main);
+    max-width: 860px; margin: 0 auto;
+    background: var(--base);
+    border-radius: 20px; padding: 52px 48px;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--sun);
   }
   .sponsor-box .badge {
-    display: inline-block; background: var(--main); color: white;
-    padding: 6px 18px; border-radius: 20px; font-size: 12px;
-    font-weight: bold; margin-bottom: 20px;
+    display: inline-flex; align-items: center;
+    background: var(--mountain); color: white;
+    padding: 7px 18px; border-radius: 20px; font-size: 12px;
+    font-weight: 700; margin-bottom: 22px;
   }
   .sponsor-box h3 {
-    color: var(--main); font-size: clamp(20px, 2.5vw, 26px);
-    margin-bottom: 20px; font-weight: bold;
+    color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
+    margin-bottom: 20px; font-weight: 900;
   }
-  .sponsor-box p { font-size: 15px; line-height: 2; color: #555; margin-bottom: 15px; }
+  .sponsor-box p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
+  .sponsor-box p strong { color: var(--text); }
   .sponsor-benefit {
-    background: var(--warm); padding: 25px; border-radius: 15px;
-    margin-top: 25px; border: 2px dashed var(--accent);
+    background: white; padding: 26px 30px; border-radius: 14px;
+    margin-top: 26px; border: 1px solid var(--border);
   }
   .sponsor-benefit h4 {
-    color: var(--main); font-size: 16px; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 8px;
+    color: var(--text); font-size: 16px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 4px; font-weight: 700;
   }
-  .sponsor-benefit p { font-size: 14px; line-height: 1.9; color: #555; margin: 0; }
+  .sponsor-benefit h4 .ico { color: var(--mountain); }
+  .sponsor-benefit p { font-size: 14px; line-height: 2; color: var(--gray); margin: 0; }
+  .sponsor-contact {
+    margin-top: 26px; color: var(--mountain-deep); font-weight: 600; font-size: 14px;
+    display: flex; align-items: baseline;
+  }
+  .sponsor-contact .ico { color: var(--mountain); position: relative; top: 2px; }
 
-  /* CTA */
+  /* ===== CTA ===== */
   .cta {
-    background: linear-gradient(135deg, var(--main), #2C5D42);
-    color: white; text-align: center;
+    background: linear-gradient(135deg, var(--mountain) 0%, var(--mountain-deep) 100%);
+    color: white; text-align: center; padding: 96px 20px;
   }
-  .cta h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 15px; color: white; }
-  .cta p { margin-bottom: 30px; font-size: 15px; opacity: 0.9; }
-  .btn-large {
-    display: inline-block; background: var(--accent); color: var(--text);
-    padding: 20px 50px; border-radius: 50px; font-weight: bold;
-    font-size: 18px; transition: 0.3s;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  .cta h2 {
+    font-size: clamp(23px, 3vw, 30px); margin-bottom: 16px; color: white;
+    font-weight: 900; letter-spacing: 0.04em;
   }
-  .btn-large:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  .cta p { margin-bottom: 34px; font-size: 15px; opacity: 0.92; }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--sun); color: var(--text);
+    padding: 18px 46px; border-radius: 50px; font-weight: bold;
+    font-size: 17px; transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  }
+  .btn-cta::after { content: '→'; transition: 0.3s; }
+  .btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+    background: var(--sun-deep);
+  }
+  .btn-cta:hover::after { transform: translateX(4px); }
 
-  /* フッター */
+  /* ===== フッター ===== */
   footer { background: #2C2419; color: white; padding: 50px 20px 20px; }
   .footer-container { max-width: 1100px; margin: 0 auto; }
   .footer-top {
     display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
     margin-bottom: 40px;
   }
-  .footer-info h4 { margin-bottom: 15px; color: var(--accent); }
+  .footer-info h4 { margin-bottom: 15px; color: var(--sun); }
   .footer-info p { font-size: 13px; line-height: 1.8; color: #ccc; }
-  .footer-sns h4 { margin-bottom: 15px; color: var(--accent); font-size: 14px; }
+  .footer-sns h4 { margin-bottom: 15px; color: var(--sun); font-size: 14px; }
   .sns-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-    .sns-btn {
+  .sns-btn {
     width: 60px; height: 60px; display: flex;
     align-items: center; justify-content: center;
-    background: transparent !important; border: none; outline: none;
     transition: 0.3s;
   }
-  .sns-btn:hover { background: transparent !important; }
-  .sns-btn img {
-    width: 100%; height: 100%; object-fit: contain;
-    transition: 0.3s;
-  }
+  .sns-btn img { width: 100%; height: 100%; object-fit: contain; transition: 0.3s; }
   .sns-btn:hover img { transform: scale(1.1); }
   .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
@@ -249,47 +358,63 @@
   .pagetop {
     position: fixed; bottom: 30px; right: 30px;
     width: 50px; height: 50px; border-radius: 50%;
-    background: var(--main); color: white;
+    background: var(--mountain); color: white;
     display: flex; align-items: center; justify-content: center;
     font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     transition: 0.3s; z-index: 100;
   }
-  .pagetop:hover { background: var(--accent); color: var(--text); transform: translateY(-3px); }
+  .pagetop:hover { background: var(--mountain-deep); transform: translateY(-3px); }
 
-  @media (max-width: 1024px) {
-    .invite-features { grid-template-columns: repeat(3, 1fr); }
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 1080px) {
+    nav ul#navMenu {
+      display: none;
+      position: absolute; top: 100%; left: 0; width: 100%;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 8px 0;
+    }
+    nav ul#navMenu.open { display: flex; }
+    #navMenu li { width: 100%; }
+    #navMenu a:not(.nav-cta) {
+      display: block; padding: 14px 24px; font-size: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    #navMenu .nav-cta { display: block; margin: 12px 24px 6px; text-align: center; }
+    .menu-toggle { display: block; line-height: 1; }
   }
 
   @media (max-width: 768px) {
-    header { padding: 12px 15px; }
-    .logo img { height: 40px; }
-    nav ul {
-      display: none; position: absolute; top: 100%; left: 0; width: 100%;
-      background: white; flex-direction: column; padding: 20px; gap: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    nav ul.open { display: flex; }
-    .menu-toggle { display: block; }
+    header { padding: 12px 18px; }
+    .logo img { height: 42px; }
 
-    .page-hero { margin-top: 60px; height: 120px; }
-    .page-hero h1 { font-size: 20px; margin-bottom: 4px; }
-    .page-hero p { font-size: 11px; }
+    .page-header { margin-top: 66px; padding: 46px 20px 40px; }
+    .page-header h1 { font-size: 22px; }
 
-    section { padding: 60px 15px; }
-    .message-box, .car-content, .invite-box, .sponsor-box { padding: 35px 20px; }
-    .results-list { padding: 25px 20px; }
-    .result-row { flex-direction: column; gap: 5px; padding: 15px 0; }
+    .breadcrumb { padding: 12px 20px; }
+    section { padding: 64px 15px; }
+
+    .message-box p { font-size: 14px; line-height: 2.1; }
+    .car-content, .invite-box, .sponsor-box { padding: 34px 24px; }
+    .results-list { padding: 8px 22px; }
+    .result-row { flex-direction: column; gap: 4px; padding: 15px 0; }
     .result-date { min-width: auto; }
     .invite-features { grid-template-columns: 1fr; }
+
+    .cta { padding: 70px 20px; }
+    .btn-cta { padding: 16px 36px; font-size: 16px; }
+
     .footer-top { grid-template-columns: 1fr; gap: 25px; }
     .sns-row { justify-content: space-around; gap: 8px; }
     .sns-btn { width: 55px; height: 55px; }
-    .btn-large { padding: 16px 35px; font-size: 16px; }
+    .pagetop { width: 42px; height: 42px; font-size: 18px; bottom: 20px; right: 20px; }
   }
 </style>
 </head>
 <body>
 
+<!-- ヘッダー -->
 <header>
   <div class="logo">
     <a href="naturecore_top.html">
@@ -298,27 +423,27 @@
   </div>
   <nav>
     <ul id="navMenu">
-      <li><a href="🔗ここにURL🔗">活動内容</a></li>
+      <li><a href="camp.html">こどもキャンプ</a></li>
+      <li><a href="playpark.html" class="current">プレイパーク</a></li>
+      <li><a href="school.html">学校・団体の方へ</a></li>
+      <li><a href="staff.html">スタッフ募集</a></li>
       <li><a href="https://naturecore.one/about-us/">私たちについて</a></li>
-      <li><a href="https://naturecore.one/photos/">ギャラリー</a></li>
-      <li><a href="🔗ここにURL🔗">お知らせ</a></li>
       <li><a href="https://naturecore.one/contact/" class="nav-cta">お問合せ</a></li>
     </ul>
-    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="メニュー">☰</button>
   </nav>
 </header>
 
-<section class="page-hero">
-  <div>
-    <h1>遊び場を呼ぶ・協賛する</h1>
-    <p>INVITE & SPONSORSHIP</p>
-  </div>
-</section>
+<!-- ページヘッダー -->
+<div class="page-header">
+  <p class="page-header-eyebrow">INVITE &amp; SPONSORSHIP</p>
+  <h1>遊び場を呼ぶ・協賛する</h1>
+</div>
 
 <div class="breadcrumb">
   <div class="breadcrumb-container">
-    <a href="naturecore_top.html">ホーム</a> &gt; 
-    <a href="playpark.html">移動式冒険防災あそび場 『郡上プレーパーク』</a> &gt; 
+    <a href="naturecore_top.html">ホーム</a> &gt;
+    <a href="playpark.html">移動式冒険防災あそび場 『郡上プレーパーク』</a> &gt;
     遊び場を呼ぶ・協賛する
   </div>
 </div>
@@ -326,9 +451,12 @@
 <!-- メッセージ -->
 <section class="message">
   <div class="container">
-    <h2 class="section-title">郡上プレイパークを呼ぶ・協賛する</h2>
+    <h2 class="section-title">郡上プレイパークを<span class="marker">呼ぶ・協賛する</span></h2>
     <p class="section-subtitle">MESSAGE</p>
     <div class="message-box">
+      <div class="leaf">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>
+      </div>
       <h3>共に「あそび」を育み、つなげてほしい</h3>
       <p>
         子どもたちの「あそびたい」気持ちと、<br>
@@ -345,20 +473,18 @@
     <h2 class="section-title">郡上でつくるプレイパーク号</h2>
     <p class="section-subtitle">PLAY PARK CAR</p>
     <div class="car-content">
-      <div style="text-align: center;">
-        <span class="tag">🎨 高校生コラボ</span>
-      </div>
+      <span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17" cy="11" r="1.2"/><circle cx="8.5" cy="6.5" r="1.2"/><circle cx="6.5" cy="11" r="1.2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.4-.7-.4-1.1a1.7 1.7 0 0 1 1.7-1.7H16c3 0 5.5-2.5 5.5-5.5C21.5 6 17.5 2 12 2z"/></svg>高校生コラボ</span>
       <h3>郡上北高校 美術部 × プレーパークカー</h3>
       <p>
         郡上北高校の美術部のみんなが、プレーパークカーをペイントしてくれました！
       </p>
       <p>
-        テーマは <strong>"郡上の自然"</strong>。 
-        車にペンキで描くのは初挑戦とのことでしたが、めっちゃ丁寧で上手✨ 
+        テーマは <strong>"郡上の自然"</strong>。
+        車にペンキで描くのは初挑戦とのことでしたが、めっちゃ丁寧で上手✨
         休憩もほぼなしで寒い中、ありがとうございました。
       </p>
       <div class="car-highlight">
-        🌿 これから郡上ならではのコラボもどんどん広げていく予定です！
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>これから郡上ならではのコラボもどんどん広げていく予定です！
       </div>
     </div>
   </div>
@@ -370,30 +496,30 @@
     <h2 class="section-title">プレイパークを呼ぶ</h2>
     <p class="section-subtitle">INVITE US</p>
     <div class="invite-box">
-      <h3>🚐 あなたの街にプレイパークを</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>あなたの街にプレイパークを</h3>
       <p>
-        郡上プレイパークは、イベント、学校・地域行事、お祭りなど、 
+        郡上プレイパークは、イベント、学校・地域行事、お祭りなど、
         <strong>「あそび」をしたいこどもたちの集まる場所</strong>へ行きます。
       </p>
       <p>
-        その場の規模や環境に応じて柔軟にプログラムをつくりますので、 
+        その場の規模や環境に応じて柔軟にプログラムをつくりますので、
         主催者様はぜひお気軽にご相談ください。
       </p>
-      <p style="color: var(--main); font-weight: 500;">
-        📩 お問い合わせはこのサイトの「お問合せ」よりご連絡ください。<br>
-        📄 導入の流れやご利用料金は、パンフレットでもご覧いただけます。
-      </p>
+      <div class="invite-note">
+        <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>お問い合わせはこのサイトの「お問合せ」よりご連絡ください。</p>
+        <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>導入の流れやご利用料金は、パンフレットでもご覧いただけます。</p>
+      </div>
       <div class="invite-features">
         <div class="feature-item">
-          <div class="icon">🎪</div>
+          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg></div>
           <p><strong>イベント</strong><br>お祭り・地域行事</p>
         </div>
         <div class="feature-item">
-          <div class="icon">🏫</div>
+          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
           <p><strong>学校行事</strong><br>PTA・課外活動</p>
         </div>
         <div class="feature-item">
-          <div class="icon">🌳</div>
+          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h3.5L4 19h16l-4.5-7H19L12 2z"/><path d="M12 22v-3"/></svg></div>
           <p><strong>柔軟対応</strong><br>規模や環境に応じて</p>
         </div>
       </div>
@@ -487,28 +613,28 @@
 <!-- 協賛 -->
 <section class="sponsor">
   <div class="container">
-    <h2 class="section-title">プレイパークに協賛する</h2>
+    <h2 class="section-title">プレイパークに<span class="marker">協賛する</span></h2>
     <p class="section-subtitle">SPONSORSHIP</p>
     <div class="sponsor-box">
-      <span class="badge">🤝 企業・団体様募集中</span>
+      <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>企業・団体様募集中</span>
       <h3>こどもたちの未来を、共に支えてください</h3>
       <p>
         郡上プレイパークは、<strong>協賛団体・企業様を募集</strong>しています。
       </p>
       <p>
-        効果的なCSR活動として、こどもたちの 
+        効果的なCSR活動として、こどもたちの
         <strong>冒険・防災あそびを支援</strong>してください。
       </p>
       <div class="sponsor-benefit">
-        <h4>🚐 協賛特典の例</h4>
+        <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>協賛特典の例</h4>
         <p>
-          協賛金額・内容に応じて、プレイパーク号のバックドアに 
-          <strong>ロゴを掲載</strong>させていただくなど、 
+          協賛金額・内容に応じて、プレイパーク号のバックドアに
+          <strong>ロゴを掲載</strong>させていただくなど、
           ブランドアピールに貢献します。
         </p>
       </div>
-      <p style="margin-top: 25px; color: var(--main); font-weight: 500;">
-        📩 お問い合わせはこのサイトの「お問合せ」よりご連絡ください。
+      <p class="sponsor-contact">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>お問い合わせはこのサイトの「お問合せ」よりご連絡ください。
       </p>
     </div>
   </div>
@@ -519,7 +645,7 @@
   <div class="container">
     <h2>まずはお気軽にお問合せください</h2>
     <p>プレイパークを呼ぶ・協賛する、どちらもお気軽にご相談を</p>
-    <a href="https://naturecore.one/contact/" class="btn-large">▶ お問合せはこちら</a>
+    <a href="https://naturecore.one/contact/" class="btn-cta">お問合せはこちら</a>
   </div>
 </section>
 
@@ -533,16 +659,16 @@
       <div class="footer-sns">
         <h4>SNS / BLOG</h4>
         <div class="sns-row">
-          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook" target="_blank" rel="noopener noreferrer">
             <img src="images/facebook.png" alt="Facebook">
           </a>
-          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram">
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram" target="_blank" rel="noopener noreferrer">
             <img src="images/instagram.png" alt="Instagram">
           </a>
-          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE">
+          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE" target="_blank" rel="noopener noreferrer">
             <img src="images/line.png" alt="LINE">
           </a>
-          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog">
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog" target="_blank" rel="noopener noreferrer">
             <img src="images/blog.png" alt="Blog">
           </a>
         </div>
@@ -553,6 +679,14 @@
 </footer>
 
 <a href="#" class="pagetop">↑</a>
+
+<script>
+  document.querySelectorAll('#navMenu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('navMenu').classList.remove('open');
+    });
+  });
+</script>
 
 </body>
 </html>

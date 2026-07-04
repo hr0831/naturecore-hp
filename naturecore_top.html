@@ -53,7 +53,7 @@
   }
   .logo a { display: flex; align-items: center; }
   .logo img { height: 50px; width: auto; }
-  nav ul { display: flex; gap: 25px; align-items: center; }
+  nav ul { display: flex; gap: 20px; align-items: center; }
   nav a {
     color: var(--text);
     font-weight: 700;
@@ -561,6 +561,24 @@
   }
 
   /* ===== レスポンシブ：タブレット ===== */
+  /* ===== ハンバーガーメニュー ===== */
+  @media (max-width: 1080px) {
+    .menu-toggle { display: block; line-height: 1; }
+    nav ul#navMenu {
+      display: none; position: absolute; top: 100%; left: 0; width: 100%;
+      background: #FFFFFF;
+      flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    nav ul#navMenu.open { display: flex; }
+    #navMenu li { width: 100%; }
+    #navMenu a:not(.nav-cta) {
+      display: block; padding: 14px 24px; font-size: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    #navMenu .nav-cta { display: block; margin: 12px 24px 6px; text-align: center; }
+  }
+
   @media (max-width: 1024px) {
     .target-grid { grid-template-columns: repeat(2, 1fr); }
     .target-photo { height: 160px; }
@@ -749,10 +767,11 @@
   </div>
   <nav>
     <ul id="navMenu">
-      <li><a href="#">活動内容</a></li>
-      <li><a href="https://naturecore.one/about-us/">法人紹介</a></li>
-      <li><a href="https://naturecore.one/photos/">ギャラリー</a></li>
-      <li><a href="#">お知らせ</a></li>
+      <li><a href="camp.html">こどもキャンプ</a></li>
+      <li><a href="playpark.html">プレイパーク</a></li>
+      <li><a href="school.html">学校・団体の方へ</a></li>
+      <li><a href="staff.html">スタッフ募集</a></li>
+      <li><a href="https://naturecore.one/about-us/">私たちについて</a></li>
       <li><a href="https://naturecore.one/contact/" class="nav-cta">お問合せ</a></li>
     </ul>
     <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
@@ -918,16 +937,16 @@
       <div class="footer-sns">
         <h4>SNS / BLOG</h4>
         <div class="sns-row">
-          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" target="_blank" rel="noopener noreferrer" title="Facebook">
             <img src="images/facebook.png" alt="Facebook">
           </a>
-          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram">
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" target="_blank" rel="noopener noreferrer" title="Instagram">
             <img src="images/instagram.png" alt="Instagram">
           </a>
-          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE">
+          <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" target="_blank" rel="noopener noreferrer" title="LINE">
             <img src="images/line.png" alt="LINE">
           </a>
-          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog">
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" target="_blank" rel="noopener noreferrer" title="Blog">
             <img src="images/blog.png" alt="Blog">
           </a>
         </div>
@@ -979,6 +998,14 @@
   });
   document.querySelector('.hero').style.opacity = '1';
   document.querySelector('.hero').style.transform = 'none';
+</script>
+
+<script>
+  document.querySelectorAll('#navMenu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('navMenu').classList.remove('open');
+    });
+  });
 </script>
 
 </body>
