@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>遊び場を呼ぶ・協賛する | NPO法人 Naturecore</title>
-<meta name="description" content="移動式冒険防災あそび場『郡上プレーパーク』を、あなたの街のイベント・学校行事へ。協賛企業・団体も募集しています。">
+<title>移動式冒険防災あそび場 『郡上プレーパーク』 | NPO法人 Naturecore</title>
+<meta name="description" content="移動式・冒険防災あそび場『郡上プレーパーク』。〝あそび”を通して、災害に強い⼦と地域をつくる。郡上プレイパーク号があなたの街へ行きます。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +33,7 @@
     --sun-deep: #E8AC3D;
     --earth: #E8DCC4;
     --berry: #C97B5F;
+    --berry-deep: #A85E44;
     --base: #FAFBF8;
     --text: #2C3E33;
     --gray: #6B7568;
@@ -83,7 +84,7 @@
   /* ===== ページヘッダー ===== */
   .page-header {
     margin-top: 80px;
-    padding: 72px 24px 64px;
+    padding: 76px 24px 68px;
     text-align: center;
     background:
       radial-gradient(circle at 12% 20%, rgba(244,201,93,0.22), transparent 42%),
@@ -101,9 +102,18 @@
   .page-header-eyebrow::after {
     content: ''; width: 26px; height: 1px; background: currentColor; opacity: 0.55;
   }
+  .page-header .kicker {
+    font-size: clamp(14px, 1.8vw, 17px); font-weight: 700; color: var(--mountain-deep);
+    letter-spacing: 0.14em; margin-bottom: 8px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+  }
   .page-header h1 {
-    font-size: clamp(26px, 4vw, 40px); font-weight: 900;
-    letter-spacing: 0.06em; color: var(--text);
+    font-size: clamp(26px, 4vw, 42px); font-weight: 900;
+    letter-spacing: 0.05em; color: var(--text);
+  }
+  .page-header .lead {
+    margin-top: 20px; font-size: clamp(14px, 1.7vw, 17px);
+    color: var(--gray); font-weight: 600; letter-spacing: 0.08em;
   }
 
   /* ===== パンくず ===== */
@@ -120,7 +130,7 @@
   .container { max-width: 1000px; margin: 0 auto; }
   .section-title {
     text-align: center;
-    font-size: clamp(24px, 3.5vw, 32px);
+    font-size: clamp(23px, 3.5vw, 32px);
     color: var(--text);
     margin-bottom: 14px;
     font-weight: 900;
@@ -142,170 +152,144 @@
   }
   .section-subtitle::before { content: '― '; }
   .section-subtitle::after { content: ' ―'; }
+  .section-lead {
+    max-width: 720px; margin: -28px auto 48px; text-align: center;
+    font-size: 15px; color: var(--gray); line-height: 2.2;
+  }
 
-  /* ===== メッセージ ===== */
-  .message { background: var(--white); }
-  .message-box {
+  /* ===== とは ===== */
+  .about { background: var(--white); }
+  .about-text {
     max-width: 720px; margin: 0 auto; text-align: center;
+    font-size: 16px; line-height: 2.4; color: var(--gray);
   }
-  .message-box .leaf {
-    width: 44px; height: 44px; margin: 0 auto 22px;
-    border-radius: 50%; background: rgba(107,142,90,0.1);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--mountain);
-  }
-  .message-box .leaf .ico { width: 22px; height: 22px; margin: 0; }
-  .message-box h3 {
-    color: var(--text); font-size: clamp(20px, 2.6vw, 26px);
-    margin-bottom: 26px; font-weight: 900; letter-spacing: 0.04em;
-  }
-  .message-box p { font-size: 16px; line-height: 2.3; color: var(--gray); }
 
-  /* ===== プレイパーク号 ===== */
-  .car { background: var(--base); }
-  .car-content {
-    max-width: 860px; margin: 0 auto;
+  /* ===== 私たちは行きます ===== */
+  .go { background: var(--base); }
+  .go-box {
+    max-width: 780px; margin: 0 auto; text-align: center;
     background: white; border-radius: 20px;
-    padding: 52px 48px;
     border: 1px solid var(--border);
     box-shadow: 0 4px 20px rgba(44,62,51,0.05);
+    padding: 52px 48px;
   }
-  .car-content .tag {
-    display: inline-flex; align-items: center;
-    background: rgba(244,201,93,0.25); color: var(--text);
-    padding: 6px 16px; border-radius: 20px; font-size: 12px;
-    font-weight: 700; margin-bottom: 18px;
+  .go-box .bus-icon {
+    width: 56px; height: 56px; margin: 0 auto 20px;
+    border-radius: 50%; background: rgba(244,201,93,0.22);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sun-deep);
   }
-  .car-content .tag .ico { color: var(--sun-deep); }
-  .car-content h3 {
+  .go-box .bus-icon .ico { width: 28px; height: 28px; margin: 0; stroke-width: 1.8; }
+  .go-box h3 {
     color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
-    margin-bottom: 20px; font-weight: 900;
+    margin-bottom: 22px; font-weight: 900;
   }
-  .car-content p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
-  .car-content p strong { color: var(--text); }
-  .car-highlight {
-    background: rgba(107,142,90,0.07);
-    padding: 20px 26px;
-    border-left: 4px solid var(--mountain);
-    border-radius: 0 10px 10px 0;
-    margin-top: 24px;
-    color: var(--mountain-deep); font-weight: 600; font-size: 15px;
+  .go-box p { font-size: 15px; line-height: 2.2; color: var(--gray); margin-bottom: 15px; }
+  .go-box .go-strong {
+    color: var(--mountain-deep); font-weight: 700; font-size: 16px; margin-top: 6px;
   }
-  .car-highlight .ico { color: var(--mountain); }
 
-  /* ===== 呼ぶ ===== */
-  .invite { background: var(--white); }
-  .invite-box {
-    max-width: 860px; margin: 0 auto;
-    background: var(--base);
-    border-radius: 20px; padding: 52px 48px;
-    border: 1px solid var(--border);
+  /* ===== コンセプト ===== */
+  .concept { background: var(--white); }
+  .concept-catch {
+    max-width: 760px; margin: 0 auto 34px; text-align: center;
+    font-size: clamp(16px, 2vw, 20px); font-weight: 700; color: var(--text);
+    line-height: 2.2;
+    font-family: 'Zen Maru Gothic', sans-serif;
   }
-  .invite-box h3 {
-    color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
-    margin-bottom: 22px; font-weight: 900; text-align: center;
+  .concept-catch .marker {
+    background: var(--sun); padding: 1px 10px; border-radius: 6px; display: inline-block;
   }
-  .invite-box h3 .ico { color: var(--mountain); }
-  .invite-box p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
-  .invite-box p strong { color: var(--text); }
-  .invite-note {
+  .concept-text {
+    max-width: 720px; margin: 0 auto; font-size: 15px; line-height: 2.3;
+    color: var(--gray); text-align: center;
+  }
+  .concept-text + .concept-text { margin-top: 26px; }
+
+  /* ===== プログラム共通 ===== */
+  .group-head {
+    max-width: 860px; margin: 0 auto 30px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .group-head::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .group-badge {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--mountain); color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    padding: 5px 14px; border-radius: 14px;
+  }
+  .group-head h3 {
+    font-size: clamp(17px, 2.2vw, 21px); font-weight: 900; color: var(--text);
+  }
+  .group-intro {
+    max-width: 860px; margin: -12px auto 28px;
+    font-size: 14px; color: var(--gray); line-height: 2;
+  }
+  .pg-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    max-width: 860px; margin: 0 auto 70px;
+  }
+  .pg-grid:last-child { margin-bottom: 0; }
+  .pg-card {
     background: white; border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px 26px; margin-top: 8px;
-  }
-  .invite-note p {
-    color: var(--mountain-deep); font-weight: 600; font-size: 14px;
-    margin: 0; display: flex; align-items: baseline; line-height: 2;
-  }
-  .invite-note p .ico { color: var(--mountain); position: relative; top: 2px; }
-  .invite-features {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-    margin-top: 32px;
-  }
-  .feature-item {
-    text-align: center; background: white; padding: 28px 16px;
-    border-radius: 16px; border: 1px solid var(--border);
-    border-top: 4px solid var(--sun);
+    border-radius: 16px; padding: 26px 28px;
+    box-shadow: 0 2px 10px rgba(44,62,51,0.03);
     transition: 0.3s;
   }
-  .feature-item:nth-child(2) { border-top-color: var(--river); }
-  .feature-item:nth-child(3) { border-top-color: var(--mountain); }
-  .feature-item:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(44,62,51,0.08); }
-  .feature-item .f-icon { margin-bottom: 12px; color: var(--sun-deep); }
-  .feature-item:nth-child(2) .f-icon { color: var(--river); }
-  .feature-item:nth-child(3) .f-icon { color: var(--mountain); }
-  .feature-item .f-icon .ico { width: 34px; height: 34px; margin: 0; stroke-width: 1.8; }
-  .feature-item p { font-size: 13px; color: var(--gray); line-height: 1.7; margin: 0; }
-  .feature-item p strong { color: var(--text); font-size: 14px; }
-
-  /* ===== 実績 ===== */
-  .results { background: var(--base); }
-  .results-intro {
-    text-align: center; color: var(--gray); max-width: 600px;
-    margin: -28px auto 44px; font-size: 14px;
+  .pg-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(44,62,51,0.08); }
+  .pg-card h4 {
+    font-size: 16px; font-weight: 900; color: var(--text); margin-bottom: 8px;
+    padding-left: 14px; position: relative;
   }
-  .results-list {
-    max-width: 780px; margin: 0 auto;
-    background: white; border-radius: 20px;
-    border: 1px solid var(--border);
-    padding: 14px 40px;
+  .pg-card h4::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+    width: 4px; border-radius: 2px; background: var(--sun);
   }
-  .result-row {
-    display: flex; align-items: baseline; gap: 24px;
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(200,212,208,0.45);
-  }
-  .result-row:last-child { border-bottom: none; }
-  .result-date {
-    flex-shrink: 0; min-width: 96px; color: var(--mountain);
-    font-weight: 700; font-size: 13px;
-    font-variant-numeric: tabular-nums;
-  }
-  .result-info { flex: 1; font-size: 14px; color: var(--gray); }
-  .result-info .place { font-weight: 700; color: var(--text); display: block; margin-bottom: 2px; }
-  .result-info .visitors {
-    display: inline-block;
-    border: 1px solid var(--mountain);
+  .pg-card p { font-size: 13.5px; color: var(--gray); line-height: 2; }
+  .pg-card .point {
+    margin-top: 12px; font-size: 13px; font-weight: 700;
     color: var(--mountain-deep);
-    padding: 1px 12px; border-radius: 12px; font-size: 11px;
-    font-weight: 700; margin-top: 6px;
+    background: rgba(107,142,90,0.08);
+    padding: 8px 14px; border-radius: 8px;
   }
+  /* BOUSAI配色 */
+  .bousai .pg-card h4::before { background: var(--berry); }
+  .bousai .pg-card .point { color: var(--berry-deep); background: rgba(201,123,95,0.09); }
+  .bousai .group-badge { background: var(--berry); }
+  .taiken .pg-card h4::before { background: var(--river); }
+  .taiken .group-badge { background: var(--river); }
 
-  /* ===== 協賛 ===== */
-  .sponsor { background: var(--white); }
-  .sponsor-box {
-    max-width: 860px; margin: 0 auto;
+  .programs { background: var(--base); }
+
+  /* ===== つぎのあそび場 ===== */
+  .next { background: var(--white); }
+  .next-intro {
+    text-align: center; color: var(--gray); font-size: 15px;
+    max-width: 640px; margin: -28px auto 40px; line-height: 2.1;
+  }
+  .event-card {
+    max-width: 620px; margin: 0 auto;
     background: var(--base);
-    border-radius: 20px; padding: 52px 48px;
     border: 1px solid var(--border);
     border-top: 5px solid var(--sun);
+    border-radius: 18px;
+    padding: 38px 40px;
+    display: flex; align-items: center; gap: 24px;
   }
-  .sponsor-box .badge {
-    display: inline-flex; align-items: center;
-    background: var(--mountain); color: white;
-    padding: 7px 18px; border-radius: 20px; font-size: 12px;
-    font-weight: 700; margin-bottom: 22px;
+  .event-card .cal {
+    flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%;
+    background: rgba(244,201,93,0.25); color: var(--sun-deep);
+    display: flex; align-items: center; justify-content: center;
   }
-  .sponsor-box h3 {
-    color: var(--text); font-size: clamp(19px, 2.4vw, 24px);
-    margin-bottom: 20px; font-weight: 900;
+  .event-card .cal .ico { width: 28px; height: 28px; margin: 0; stroke-width: 1.8; }
+  .event-card .event-text {
+    font-size: clamp(15px, 2vw, 18px); font-weight: 700; color: var(--text);
+    line-height: 2;
+    font-family: 'Zen Maru Gothic', sans-serif;
   }
-  .sponsor-box p { font-size: 15px; line-height: 2.1; color: var(--gray); margin-bottom: 15px; }
-  .sponsor-box p strong { color: var(--text); }
-  .sponsor-benefit {
-    background: white; padding: 26px 30px; border-radius: 14px;
-    margin-top: 26px; border: 1px solid var(--border);
-  }
-  .sponsor-benefit h4 {
-    color: var(--text); font-size: 16px; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 4px; font-weight: 700;
-  }
-  .sponsor-benefit h4 .ico { color: var(--mountain); }
-  .sponsor-benefit p { font-size: 14px; line-height: 2; color: var(--gray); margin: 0; }
-  .sponsor-contact {
-    margin-top: 26px; color: var(--mountain-deep); font-weight: 600; font-size: 14px;
-    display: flex; align-items: baseline;
-  }
-  .sponsor-contact .ico { color: var(--mountain); position: relative; top: 2px; }
 
   /* ===== CTA ===== */
   .cta {
@@ -389,18 +373,22 @@
     header { padding: 12px 18px; }
     .logo img { height: 42px; }
 
-    .page-header { margin-top: 66px; padding: 46px 20px 40px; }
-    .page-header h1 { font-size: 22px; }
+    .page-header { margin-top: 66px; padding: 46px 20px 42px; }
+    .page-header h1 { font-size: 23px; }
+    .page-header .lead { font-size: 13px; }
 
     .breadcrumb { padding: 12px 20px; }
     section { padding: 64px 15px; }
 
-    .message-box p { font-size: 14px; line-height: 2.1; }
-    .car-content, .invite-box, .sponsor-box { padding: 34px 24px; }
-    .results-list { padding: 8px 22px; }
-    .result-row { flex-direction: column; gap: 4px; padding: 15px 0; }
-    .result-date { min-width: auto; }
-    .invite-features { grid-template-columns: 1fr; }
+    .about-text { font-size: 14px; line-height: 2.2; }
+    .go-box { padding: 34px 24px; }
+    .concept-text { font-size: 14px; }
+
+    .pg-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 54px; }
+    .pg-card { padding: 22px 20px; }
+    .group-head { flex-wrap: wrap; }
+
+    .event-card { flex-direction: column; text-align: center; padding: 30px 24px; }
 
     .cta { padding: 70px 20px; }
     .btn-cta { padding: 16px 36px; font-size: 16px; }
@@ -436,206 +424,230 @@
 
 <!-- ページヘッダー -->
 <div class="page-header">
-  <p class="page-header-eyebrow">INVITE &amp; SPONSORSHIP</p>
-  <h1>遊び場を呼ぶ・協賛する</h1>
+  <p class="page-header-eyebrow">GUJO PLAY PARK</p>
+  <p class="kicker">移動式・冒険防災あそび場</p>
+  <h1>郡上プレーパーク</h1>
+  <p class="lead">〝あそび”を通して、災害に強い⼦と地域をつくるʺ</p>
 </div>
 
 <div class="breadcrumb">
   <div class="breadcrumb-container">
-    <a href="naturecore_top.html">ホーム</a> &gt;
-    <a href="playpark.html">移動式冒険防災あそび場 『郡上プレーパーク』</a> &gt;
-    遊び場を呼ぶ・協賛する
+    <a href="naturecore_top.html">HOME</a> &gt; 移動式冒険防災あそび場 『郡上プレーパーク』
   </div>
 </div>
 
-<!-- メッセージ -->
-<section class="message">
+<!-- とは -->
+<section class="about">
   <div class="container">
-    <h2 class="section-title">郡上プレイパークを<span class="marker">呼ぶ・協賛する</span></h2>
-    <p class="section-subtitle">MESSAGE</p>
-    <div class="message-box">
-      <div class="leaf">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>
-      </div>
-      <h3>共に「あそび」を育み、つなげてほしい</h3>
-      <p>
-        子どもたちの「あそびたい」気持ちと、<br>
-        地域の「育てたい」気持ちをつなぐこと。<br>
-        それが、私たちが目指す遊び場のかたちです。
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- プレイパーク号 -->
-<section class="car">
-  <div class="container">
-    <h2 class="section-title">郡上でつくるプレイパーク号</h2>
-    <p class="section-subtitle">PLAY PARK CAR</p>
-    <div class="car-content">
-      <span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17" cy="11" r="1.2"/><circle cx="8.5" cy="6.5" r="1.2"/><circle cx="6.5" cy="11" r="1.2"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.4-.7-.4-1.1a1.7 1.7 0 0 1 1.7-1.7H16c3 0 5.5-2.5 5.5-5.5C21.5 6 17.5 2 12 2z"/></svg>高校生コラボ</span>
-      <h3>郡上北高校 美術部 × プレーパークカー</h3>
-      <p>
-        郡上北高校の美術部のみんなが、プレーパークカーをペイントしてくれました！
-      </p>
-      <p>
-        テーマは <strong>"郡上の自然"</strong>。
-        車にペンキで描くのは初挑戦とのことでしたが、めっちゃ丁寧で上手✨
-        休憩もほぼなしで寒い中、ありがとうございました。
-      </p>
-      <div class="car-highlight">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>これから郡上ならではのコラボもどんどん広げていく予定です！
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 呼ぶ -->
-<section class="invite">
-  <div class="container">
-    <h2 class="section-title">プレイパークを呼ぶ</h2>
-    <p class="section-subtitle">INVITE US</p>
-    <div class="invite-box">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>あなたの街にプレイパークを</h3>
-      <p>
-        郡上プレイパークは、イベント、学校・地域行事、お祭りなど、
-        <strong>「あそび」をしたいこどもたちの集まる場所</strong>へ行きます。
-      </p>
-      <p>
-        その場の規模や環境に応じて柔軟にプログラムをつくりますので、
-        主催者様はぜひお気軽にご相談ください。
-      </p>
-      <div class="invite-note">
-        <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>お問い合わせはこのサイトの「お問合せ」よりご連絡ください。</p>
-        <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>導入の流れやご利用料金は、パンフレットでもご覧いただけます。</p>
-      </div>
-      <div class="invite-features">
-        <div class="feature-item">
-          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg></div>
-          <p><strong>イベント</strong><br>お祭り・地域行事</p>
-        </div>
-        <div class="feature-item">
-          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
-          <p><strong>学校行事</strong><br>PTA・課外活動</p>
-        </div>
-        <div class="feature-item">
-          <div class="f-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h3.5L4 19h16l-4.5-7H19L12 2z"/><path d="M12 22v-3"/></svg></div>
-          <p><strong>柔軟対応</strong><br>規模や環境に応じて</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 実績 -->
-<section class="results">
-  <div class="container">
-    <h2 class="section-title">活動実績</h2>
-    <p class="section-subtitle">ACHIEVEMENTS</p>
-    <p class="results-intro">
-      これまでに様々な場所で開催してきました
+    <h2 class="section-title">移動式・冒険防災あそび場<br>『郡上プレーパーク』とは</h2>
+    <p class="section-subtitle">ABOUT</p>
+    <p class="about-text">
+      こどもたちが自由に挑戦し、学び、協力し合う「冒険あそび場（プレーパーク）」。<br>
+      ＋それに「防災教育」の視点を組み合わせた、郡上で始まる新しい取り組みです。
     </p>
-    <div class="results-list">
-      <div class="result-row">
-        <div class="result-date">2025.09.23</div>
-        <div class="result-info">
-          <span class="place">ミチトキテン ＠郡上市</span>
-          <span class="visitors">来場者 約4,000名</span>
-        </div>
+  </div>
+</section>
+
+<!-- 私たちは行きます -->
+<section class="go">
+  <div class="container">
+    <h2 class="section-title">私たちは<span class="marker">行きます</span></h2>
+    <p class="section-subtitle">PLAY PARK CAR</p>
+    <div class="go-box">
+      <div class="bus-icon">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.10.01</div>
-        <div class="result-info">
-          <span class="place">あそばっせ郡上 ＠郡上市</span>
-          <span class="visitors">来場者 約30名</span>
-        </div>
+      <h3>郡上プレイパーク号に乗って</h3>
+      <p>
+        自治体・地域イベント・学校などへ、<br>
+        あそびを待っているこどもたちのところへ、<br>
+        私たちネイヤーコアの「郡上プレイパーク号」が、あそび道具とインストラクターを乗せて。
+        あなたに求められる場所で、遊び場をひらきます。
+      </p>
+      <p class="go-strong">みんなで楽しくあそびながら、防災知識を身につけましょう！</p>
+    </div>
+  </div>
+</section>
+
+<!-- コンセプト -->
+<section class="concept">
+  <div class="container">
+    <h2 class="section-title">コンセプト</h2>
+    <p class="section-subtitle">CONCEPT</p>
+    <p class="concept-catch">
+      地域やイベントに出向く移動式だから、<br>
+      <span class="marker">「どこでも、だれでも、あそびながら防災も学べる」</span><br>
+      新しい方法のあそび場づくりです。
+    </p>
+    <p class="concept-text">
+      遊び場では、<br>
+      こどもが⾃由に挑戦できる「冒険遊び」と、<br>
+      地域に必要な「防災⼒」を組み合わせた体験型プログラムをします。
+    </p>
+    <p class="concept-text">
+      焚き⽕・ロープワーク・野外調理などのダイナミックなあそび。<br>
+      楽しい体験を通じて、子どもたちは、⾃ら考え、助け合い、判断する⼒をその身に培っていきます。<br>
+      万一の災害時に自身を助ける「⽣きる⼒」が、小さな体に⾃然と芽生えていくのです。
+    </p>
+  </div>
+</section>
+
+<!-- プログラム -->
+<section class="programs">
+  <div class="container">
+    <h2 class="section-title">プログラム</h2>
+    <p class="section-subtitle">asobi＋bousai</p>
+
+    <!-- オリジナル遊具 -->
+    <div class="group-head">
+      <span class="group-badge">ORIGINAL</span>
+      <h3>オリジナル遊具</h3>
+    </div>
+    <p class="group-intro">
+      身近な自然素材を活かした、あそび道具です。<br>
+      ネイチャーコア「こどもキャンプ」の長年のノウハウを活かして開発しています！
+    </p>
+    <div class="pg-grid">
+      <div class="pg-card">
+        <h4>竹ゴラスイッチ</h4>
+        <p>竹でできた仕掛けボールコース。いろんな組み換えができ、創造性と集中力を養います。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.10.05</div>
-        <div class="result-info">
-          <span class="place">西和良ふるさとまつり ＠郡上市</span>
-          <span class="visitors">来場者 約400名</span>
-        </div>
+      <div class="pg-card">
+        <h4>木や石積みバランス</h4>
+        <p>木片や石を積んで競うバランスゲーム。家族や友人と競えます。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.08</div>
-        <div class="result-info">
-          <span class="place">TWR冬花火 ＠本巣市</span>
-          <span class="visitors">来場者 約10,000名</span>
-        </div>
+      <div class="pg-card">
+        <h4>ボルダリング・滑り台・ジャングルネット</h4>
+        <p>身体を大きく動かして挑戦するアトラクション（一部作成中）です。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.10</div>
-        <div class="result-info">
-          <span class="place">たかす学童 ＠郡上市</span>
-          <span class="visitors">来場者 約20名</span>
-        </div>
+      <div class="pg-card">
+        <h4>幼児向けの森のキッチン</h4>
+        <p>どんぐり、クルミ、葉っぱ、など、⾃然素材を使って“ごっこ料理”を楽しむ遊びです。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.15</div>
-        <div class="result-info">
-          <span class="place">JAおくみの郡上支店 収穫祭</span>
-          <span class="visitors">来場者 約3,000名</span>
-        </div>
+    </div>
+
+    <!-- ASOBI -->
+    <div class="group-head">
+      <span class="group-badge">ASOBI</span>
+      <h3>あそび／ASOBIのプログラム、たとえば・・・</h3>
+    </div>
+    <div class="pg-grid">
+      <div class="pg-card">
+        <h4>車からの滑り台</h4>
+        <p>ハシゴで⾞の上に登るのも貴重！遠く見渡せる景⾊も最⾼！意外と⾼さあります。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.21</div>
-        <div class="result-info">
-          <span class="place">あそばっせ郡上 ＠郡上市</span>
-          <span class="visitors">来場者 約20名</span>
-        </div>
+      <div class="pg-card">
+        <h4>ボルダリング</h4>
+        <p>ホールドを掴んで、登っていくあそび。手足を上手につかって、バランス感覚を養います。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.29</div>
-        <div class="result-info">
-          <span class="place">公園deピクニック ＠兵庫県神戸市</span>
-          <span class="visitors">来場予定 200名</span>
-        </div>
+      <div class="pg-card">
+        <h4>竹ゴラスイッチ</h4>
+        <p>⽵でできた仕掛けボールコース。いろんな組み換えができ、創造性と集中⼒が目の前でカタチになります。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.11.30</div>
-        <div class="result-info">
-          <span class="place">ほっこり秋のわんぱくDAY ＠兵庫県加古川市</span>
-          <span class="visitors">来場予定 50名</span>
-        </div>
+      <div class="pg-card">
+        <h4>昔あそび</h4>
+        <p>けん⽟・コマ・ベーゴマ・メンコなど。みんなでやるとやっぱり楽しい昔あそび体験です。</p>
       </div>
-      <div class="result-row">
-        <div class="result-date">2025.12.07</div>
-        <div class="result-info">
-          <span class="place">郡上南天フェス ＠郡上市</span>
-          <span class="visitors">来場者 300名</span>
-        </div>
+      <div class="pg-card">
+        <h4>ビンたてゲーム</h4>
+        <p>ペットボトルや瓶を釣り上げて⽴てるだけの昔ながら遊び。とってもシンプルですが、思わず⼤⼈もハマる遊びなのです。</p>
+      </div>
+      <div class="pg-card">
+        <h4>猟銃の弾</h4>
+        <p>狩猟しているスタッフが、猪や⿅などの獲物を獲る時に使った「銃弾の空薬莢」を遊び道具に。ちょっと珍しいアイテムです。ただ積み上げるだけ、それでおもしろい。</p>
+      </div>
+      <div class="pg-card">
+        <h4>バランスゲーム</h4>
+        <p>⽊⽚や⽯、自然のものを積んで競うバランスゲーム。家族や友⼈と競えます。</p>
+      </div>
+      <div class="pg-card">
+        <h4>森のキッチン</h4>
+        <p>どんぐり、クルミ、葉っぱ、など、⾃然素材を使って“ごっこ料理”を楽しむ遊び。小さいお子さんと夢中になって遊ぼう。</p>
+      </div>
+    </div>
+
+    <!-- 防災と自然体験 -->
+    <div class="group-head taiken">
+      <span class="group-badge">TAIKEN</span>
+      <h3>防災と自然体験</h3>
+    </div>
+    <p class="group-intro">
+      幼児から小学史、大人も楽しめる、より深い食育・学びにつながる体験です。
+    </p>
+    <div class="pg-grid taiken">
+      <div class="pg-card">
+        <h4>防災教室</h4>
+        <p>テント設営、⽕おこし、アウトドアクッキングなど、“もしもの時に役⽴つ” 基本的な防災スキルを、遊びながら⾝につけます。</p>
+      </div>
+      <div class="pg-card">
+        <h4>⾃然体験（川・森）</h4>
+        <p>⿂つかみ、焚き⽕体験、森の素材を使ったあそびなど、⾃然と触れ合いながら「⾃然の恵み・怖さ・つながり」を体験します。</p>
+      </div>
+      <div class="pg-card">
+        <h4>より深い⾷育・環境学習</h4>
+        <p>狩猟の現場や⽣き物の命に向き合う学び、採った⿂を⾃分たちで調理する体験など、“いただく命” を理解し、⾷への感謝を育てます。</p>
+      </div>
+    </div>
+
+    <!-- BOUSAI -->
+    <div class="group-head bousai">
+      <span class="group-badge">BOUSAI</span>
+      <h3>ぼうさい／BOUSAIのプログラム、たとえば・・・</h3>
+    </div>
+    <div class="pg-grid bousai">
+      <div class="pg-card">
+        <h4>⽕おこしチャレンジ</h4>
+        <p>マッチと木材で、焚き火をつくるまでの試⾏錯誤を楽しみます。⽕の扱い⽅・危険性・防災時に役⽴つ知識を学びます。</p>
+        <p class="point">→ ⽕の安全・燃え⽅・暖の取り⽅を学ぶ。</p>
+      </div>
+      <div class="pg-card">
+        <h4>災害サバイバルクッキング</h4>
+        <p>⽕おこし・⾮常⾷アレンジ・アウトドア調理を体験し、非常時に⾃分や家族を守る食の知恵を⾝につけます。</p>
+        <p class="point">→ 断⽔・停電時の調理を体験。</p>
+      </div>
+      <div class="pg-card">
+        <h4>シェルターづくり</h4>
+        <p>安心できる「パーソナルスペース」をつくることは、こどもたちにとって最も⼤切な「防災の原点」。ロープワークなど結び⽅（もやい結び／巻き結び）も⾃然に習得できます。</p>
+        <p class="point">→ 協⼒・役割分担。</p>
+      </div>
+      <div class="pg-card">
+        <h4>段ボール避難所づくり</h4>
+        <p>「⼩さな避難スペース」を組み立てながら、プライバシーの確保・寒さ対策・⽣活の⼯夫を、遊びながら学びます。</p>
+        <p class="point">→ プライバシー、⾳、動線を考えるワーク。</p>
+      </div>
+      <div class="pg-card">
+        <h4>小さい魚つかみ体験</h4>
+        <p>⾃分の⼿で⿂をつかまえ、調理して、その命をいただくところまで体験します。「やったことがある」その思い出が困難な状況でも大きな自信になります。</p>
+      </div>
+      <div class="pg-card">
+        <h4>ふれあい動物園</h4>
+        <p>動物のエサやりや世話の体験は、「命を預かる責任感」や「⾷といのちのつながり」を学ぶ⼤切な機会になります。ただ見るだけではなく、触れて、抱いて、いのちの温かさを感じましょう。</p>
+      </div>
+      <div class="pg-card">
+        <h4>カヌー・洞窟探検</h4>
+        <p>レジャーとしてだけではなく、「⾃然を正しく理解し、備える⼒」を育てる防災教育を取り入れたインストラクションをします。⾃然と向き合いながら、安全⾏動・判断⼒・⾃⼰効⼒感を育てる体験です。</p>
+      </div>
+      <div class="pg-card">
+        <h4>狩猟や獣害対策の環境学習</h4>
+        <p>現役の猟師から、獣害の現状をこどもにも分かるリアルな⾔葉で伝え、「⾃然と⼈が共に暮らす」ために必要な知識を学びます。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 協賛 -->
-<section class="sponsor">
+<!-- つぎのあそび場 -->
+<section class="next">
   <div class="container">
-    <h2 class="section-title">プレイパークに<span class="marker">協賛する</span></h2>
-    <p class="section-subtitle">SPONSORSHIP</p>
-    <div class="sponsor-box">
-      <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>企業・団体様募集中</span>
-      <h3>こどもたちの未来を、共に支えてください</h3>
-      <p>
-        郡上プレイパークは、<strong>協賛団体・企業様を募集</strong>しています。
-      </p>
-      <p>
-        効果的なCSR活動として、こどもたちの
-        <strong>冒険・防災あそびを支援</strong>してください。
-      </p>
-      <div class="sponsor-benefit">
-        <h4><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>協賛特典の例</h4>
-        <p>
-          協賛金額・内容に応じて、プレイパーク号のバックドアに
-          <strong>ロゴを掲載</strong>させていただくなど、
-          ブランドアピールに貢献します。
-        </p>
+    <h2 class="section-title">つぎの<span class="marker">あそび場</span></h2>
+    <p class="section-subtitle">NEXT</p>
+    <p class="next-intro">
+      郡上プレイパーク号が行くのは・・・　次回の開催予定です。会場でお待ちしています！
+    </p>
+    <div class="event-card">
+      <div class="cal">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </div>
-      <p class="sponsor-contact">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>お問い合わせはこのサイトの「お問合せ」よりご連絡ください。
-      </p>
+      <p class="event-text">2026年8月1-2日（土日）11:00-16:00<br>マーゴ　岐阜県関市</p>
     </div>
   </div>
 </section>
@@ -644,7 +656,7 @@
 <section class="cta">
   <div class="container">
     <h2>まずはお気軽にお問合せください</h2>
-    <p>プレイパークを呼ぶ・協賛する、どちらもお気軽にご相談を</p>
+    <p>プレイパークを呼びたい方・協賛したい方も、お気軽にご相談を</p>
     <a href="https://naturecore.one/contact/" class="btn-cta">お問合せはこちら</a>
   </div>
 </section>
@@ -659,17 +671,17 @@
       <div class="footer-sns">
         <h4>SNS / BLOG</h4>
         <div class="sns-row">
-          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook" target="_blank" rel="noopener noreferrer">
-            <img src="images/facebook.png" alt="Facebook">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="フェイスブック" target="_blank" rel="noopener noreferrer">
+            <img src="images/facebook.png" alt="フェイスブック">
           </a>
-          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="images/instagram.png" alt="Instagram">
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="インスタ" target="_blank" rel="noopener noreferrer">
+            <img src="images/instagram.png" alt="インスタ">
           </a>
           <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE" target="_blank" rel="noopener noreferrer">
             <img src="images/line.png" alt="LINE">
           </a>
-          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog" target="_blank" rel="noopener noreferrer">
-            <img src="images/blog.png" alt="Blog">
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="BLOG" target="_blank" rel="noopener noreferrer">
+            <img src="images/blog.png" alt="BLOG">
           </a>
         </div>
       </div>

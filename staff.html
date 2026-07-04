@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>スタッフ・ボランティア募集 | NPO法人 Naturecore</title>
-<meta name="description" content="子どもたちと一緒に自然のなかで遊び、学び、成長する仲間を募集しています。年齢・経験・資格は問いません。">
+<title>こどもたちのサポートする、熱いキャンプスタッフを募集しています | NPO法人 Naturecore</title>
+<meta name="description" content="NPO法人 Nature coreでは、岐阜県郡上市をフィールドで、こどもの「生きる力」を育むため、『見守り教育』を実践するフリーキャンプのスタッフを募集しています。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,8 +102,9 @@
     content: ''; width: 26px; height: 1px; background: currentColor; opacity: 0.55;
   }
   .page-header h1 {
-    font-size: clamp(26px, 4vw, 40px); font-weight: 900;
-    letter-spacing: 0.06em; color: var(--text);
+    max-width: 860px; margin: 0 auto;
+    font-size: clamp(21px, 3.2vw, 34px); font-weight: 900;
+    letter-spacing: 0.04em; color: var(--text); line-height: 1.7;
   }
 
   /* ===== パンくず ===== */
@@ -120,7 +121,7 @@
   .container { max-width: 1000px; margin: 0 auto; }
   .section-title {
     text-align: center;
-    font-size: clamp(24px, 3.5vw, 32px);
+    font-size: clamp(23px, 3.5vw, 32px);
     color: var(--text);
     margin-bottom: 14px;
     font-weight: 900;
@@ -143,151 +144,109 @@
   .section-subtitle::before { content: '― '; }
   .section-subtitle::after { content: ' ―'; }
 
-  /* ===== メッセージ ===== */
-  .message { background: var(--white); }
-  .message-box {
-    max-width: 720px; margin: 0 auto; text-align: center;
-  }
-  .message-box .leaf {
-    width: 44px; height: 44px; margin: 0 auto 22px;
-    border-radius: 50%; background: rgba(107,142,90,0.1);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--mountain);
-  }
-  .message-box .leaf .ico { width: 22px; height: 22px; margin: 0; }
-  .message-box p { font-size: 16px; line-height: 2.4; color: var(--gray); }
-
-  /* ===== 募集する人 ===== */
-  .wanted { background: var(--base); }
-  .wanted-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
-    max-width: 860px; margin: 0 auto;
-  }
-  .wanted-card {
-    background: white; padding: 34px 36px; border-radius: 18px;
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--sun);
-    box-shadow: 0 3px 14px rgba(44,62,51,0.04);
-  }
-  .wanted-card:nth-child(2) { border-top-color: var(--mountain); }
-  .wanted-card h3 {
-    color: var(--text); font-size: 18px; margin-bottom: 18px; font-weight: 900;
-    display: flex; align-items: center;
-  }
-  .wanted-card h3 .ico { color: var(--sun-deep); }
-  .wanted-card:nth-child(2) h3 .ico { color: var(--mountain); }
-  .wanted-card ul li {
-    padding: 9px 0 9px 26px; position: relative; font-size: 14px;
-    color: var(--gray);
-    border-bottom: 1px solid rgba(200,212,208,0.35);
-  }
-  .wanted-card ul li:last-child { border-bottom: none; }
-  .wanted-card ul li::before {
-    content: '✓'; position: absolute; left: 2px;
-    color: var(--mountain); font-weight: bold;
-  }
-
-  /* ===== 活動内容 ===== */
-  .activities { background: var(--white); }
-  .activity-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    max-width: 880px; margin: 0 auto;
-  }
-  .activity-card {
-    background: var(--base); padding: 32px 24px; border-radius: 16px;
-    text-align: center; border: 1px solid var(--border);
-    transition: 0.3s;
-  }
-  .activity-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(44,62,51,0.08); }
-  .activity-icon { margin-bottom: 14px; color: var(--mountain); }
-  .activity-card:nth-child(2) .activity-icon { color: var(--sun-deep); }
-  .activity-card:nth-child(3) .activity-icon { color: var(--river); }
-  .activity-icon .ico { width: 38px; height: 38px; margin: 0; stroke-width: 1.8; }
-  .activity-card h3 { color: var(--text); font-size: 16px; margin-bottom: 8px; font-weight: 700; }
-  .activity-card p { font-size: 13px; color: var(--gray); line-height: 1.9; }
-
-  /* ===== 流れ ===== */
-  .flow { background: var(--base); }
-  .flow-list { max-width: 680px; margin: 0 auto; }
-  .flow-item {
-    display: flex; align-items: flex-start; gap: 22px;
-    position: relative; padding-bottom: 30px;
-  }
-  .flow-item:last-child { padding-bottom: 0; }
-  .flow-item::before {
-    content: ''; position: absolute; left: 26px; top: 54px; bottom: 4px;
-    width: 2px; background: var(--border);
-  }
-  .flow-item:last-child::before { display: none; }
-  .flow-num {
-    flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%;
-    background: white; border: 2px solid var(--mountain); color: var(--mountain);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 19px; position: relative; z-index: 1;
+  /* ===== イントロ ===== */
+  .lead-msg { background: var(--white); }
+  .lead-msg-text {
+    max-width: 700px; margin: 0 auto; text-align: center;
+    font-size: clamp(15px, 1.9vw, 18px); line-height: 2.4; color: var(--text);
+    font-weight: 600;
     font-family: 'Zen Maru Gothic', sans-serif;
   }
-  .flow-content {
-    flex: 1; background: white; padding: 20px 26px; border-radius: 14px;
-    border: 1px solid var(--border);
+  .lead-msg-text .marker {
+    background: var(--sun); padding: 1px 8px; border-radius: 6px; display: inline-block;
   }
-  .flow-content h4 { color: var(--text); font-size: 16px; margin-bottom: 4px; font-weight: 700; }
-  .flow-content p { font-size: 14px; color: var(--gray); }
 
-  /* ===== スタッフの声 ===== */
-  .voices { background: var(--white); }
-  .voice-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
-    max-width: 860px; margin: 0 auto;
+  /* ===== 紹介ブロック ===== */
+  .about-blocks { background: var(--base); }
+  .ab {
+    max-width: 820px; margin: 0 auto 28px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px 44px;
+    box-shadow: 0 3px 14px rgba(44,62,51,0.04);
   }
+  .ab:last-child { margin-bottom: 0; }
+  .ab h3 {
+    font-size: clamp(18px, 2.3vw, 22px); font-weight: 900; color: var(--text);
+    margin-bottom: 18px; padding-left: 16px; position: relative;
+  }
+  .ab h3::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+    width: 5px; border-radius: 3px; background: var(--mountain);
+  }
+  .ab:nth-child(odd) h3::before { background: var(--sun); }
+  .ab p { font-size: 14.5px; line-height: 2.2; color: var(--gray); }
+  .ab p + p { margin-top: 16px; }
+  .ab p strong { color: var(--text); }
+
+  /* ===== 概要 ===== */
+  .outline { background: var(--white); }
+  .outline-box {
+    max-width: 820px; margin: 0 auto;
+    background: var(--base); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+  }
+  .o-row {
+    display: grid; grid-template-columns: 170px 1fr;
+    border-bottom: 1px solid rgba(200,212,208,0.45);
+  }
+  .o-row:last-child { border-bottom: none; }
+  .o-row dt {
+    background: var(--mountain); color: white;
+    padding: 18px 22px; font-size: 14px; font-weight: 700;
+    display: flex; align-items: flex-start; line-height: 1.7;
+  }
+  .o-row dd {
+    padding: 18px 26px; font-size: 14px; color: var(--gray); line-height: 2.05;
+    background: white;
+  }
+  .o-row dd strong { color: var(--text); }
+  .o-row dd ul li {
+    padding: 4px 0 4px 20px; position: relative;
+  }
+  .o-row dd ul li::before {
+    content: '・'; position: absolute; left: 2px; color: var(--mountain); font-weight: 700;
+  }
+  .o-notes {
+    max-width: 820px; margin: 20px auto 0;
+    font-size: 13px; color: var(--gray); line-height: 2.1;
+  }
+
+  /* ===== 体験談 ===== */
+  .voices { background: var(--base); }
   .voice-card {
-    background: var(--base); padding: 36px 32px 30px; border-radius: 18px;
-    position: relative; border: 1px solid var(--border);
+    max-width: 820px; margin: 0 auto 26px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px 44px 34px;
+    position: relative;
   }
+  .voice-card:last-child { margin-bottom: 0; }
   .voice-card::before {
     content: '\201C'; font-size: 64px; color: var(--sun);
-    position: absolute; top: 2px; left: 20px;
+    position: absolute; top: 6px; left: 24px;
     font-family: Georgia, serif; line-height: 1;
   }
-  .voice-text { padding-top: 22px; font-size: 14px; line-height: 2; margin-bottom: 16px; color: var(--gray); }
-  .voice-name { color: var(--mountain-deep); font-weight: bold; font-size: 13px; }
+  .voice-name {
+    display: inline-block;
+    color: var(--mountain-deep); font-weight: 700; font-size: 14px;
+    border: 1px solid var(--mountain); border-radius: 16px;
+    padding: 2px 16px; margin-bottom: 18px; margin-left: 34px;
+  }
+  .voice-text { font-size: 14px; line-height: 2.2; color: var(--gray); }
+  .voice-text + .voice-text { margin-top: 14px; }
 
-  /* ===== FAQ ===== */
-  .faq { background: var(--base); }
-  .faq-list { max-width: 780px; margin: 0 auto; }
-  .faq-item {
-    background: white; margin-bottom: 14px; border-radius: 14px;
-    border: 1px solid var(--border);
-    overflow: hidden;
+  /* ===== 雰囲気 ===== */
+  .mood { background: var(--white); }
+  .mood-text {
+    max-width: 720px; margin: 0 auto; text-align: center;
+    font-size: 15px; line-height: 2.4; color: var(--gray);
   }
-  .faq-item summary {
-    padding: 20px 26px; font-weight: 700; cursor: pointer;
-    display: flex; align-items: center; gap: 14px; color: var(--text);
-    font-size: 15px; list-style: none;
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before {
-    content: 'Q'; flex-shrink: 0;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: var(--mountain); color: white;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 15px; font-family: 'Zen Maru Gothic', sans-serif;
-  }
-  .faq-item summary::after {
-    content: '＋'; margin-left: auto; color: var(--mountain);
-    transition: 0.3s; font-size: 20px; font-weight: 400;
-  }
-  .faq-item[open] summary::after { transform: rotate(45deg); }
-  .faq-a { padding: 0 26px 22px; }
-  .faq-a p {
-    padding-left: 44px; font-size: 14px; color: var(--gray);
-    position: relative; line-height: 2;
-  }
-  .faq-a p::before {
-    content: 'A'; position: absolute; left: 0; top: 2px;
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--sun-deep); color: var(--sun-deep);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 15px; font-weight: bold; font-family: 'Zen Maru Gothic', sans-serif;
+  .mood-text + .mood-text { margin-top: 20px; }
+  .mood-text strong { color: var(--text); font-size: 16px; }
+  .mood-catch {
+    max-width: 720px; margin: 28px auto 0; text-align: center;
+    font-size: clamp(16px, 2vw, 19px); font-weight: 700; color: var(--text);
+    line-height: 2.2;
+    font-family: 'Zen Maru Gothic', sans-serif;
   }
 
   /* ===== CTA ===== */
@@ -296,24 +255,29 @@
     color: white; text-align: center; padding: 96px 20px;
   }
   .cta h2 {
-    font-size: clamp(23px, 3vw, 30px); margin-bottom: 16px; color: white;
-    font-weight: 900; letter-spacing: 0.04em;
+    font-size: clamp(22px, 3vw, 30px); margin-bottom: 22px; color: white;
+    font-weight: 900; letter-spacing: 0.04em; line-height: 1.8;
   }
-  .cta p { margin-bottom: 34px; font-size: 15px; opacity: 0.92; }
+  .cta p { margin-bottom: 8px; font-size: 15px; opacity: 0.94; line-height: 2.1; }
+  .cta .btn-row {
+    margin-top: 32px;
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
   .btn-cta {
     display: inline-flex; align-items: center; gap: 12px;
-    background: var(--sun); color: var(--text);
-    padding: 18px 46px; border-radius: 50px; font-weight: bold;
-    font-size: 17px; transition: 0.3s;
+    background: #06C755; color: white;
+    padding: 18px 44px; border-radius: 50px; font-weight: bold;
+    font-size: 16px; transition: 0.3s;
     box-shadow: 0 6px 20px rgba(0,0,0,0.18);
   }
   .btn-cta::after { content: '→'; transition: 0.3s; }
   .btn-cta:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 26px rgba(0,0,0,0.25);
-    background: var(--sun-deep);
   }
   .btn-cta:hover::after { transform: translateX(4px); }
+  .btn-cta.form { background: var(--sun); color: var(--text); }
+  .btn-cta.form:hover { background: var(--sun-deep); }
 
   /* ===== フッター ===== */
   footer { background: #2C2419; color: white; padding: 50px 20px 20px; }
@@ -368,34 +332,32 @@
     .menu-toggle { display: block; line-height: 1; }
   }
 
-  @media (max-width: 1024px) {
-    .activity-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
   @media (max-width: 768px) {
     header { padding: 12px 18px; }
     .logo img { height: 42px; }
 
     .page-header { margin-top: 66px; padding: 46px 20px 40px; }
-    .page-header h1 { font-size: 22px; }
+    .page-header h1 { font-size: 19px; }
 
     .breadcrumb { padding: 12px 20px; }
     section { padding: 64px 15px; }
 
-    .message-box p { font-size: 14px; line-height: 2.2; }
-    .wanted-grid { grid-template-columns: 1fr; }
-    .wanted-card { padding: 28px 22px; }
-    .activity-grid { grid-template-columns: 1fr; }
-    .voice-grid { grid-template-columns: 1fr; }
-    .flow-item { gap: 15px; padding-bottom: 24px; }
-    .flow-item::before { left: 21px; top: 46px; }
-    .flow-num { width: 44px; height: 44px; font-size: 16px; }
-    .flow-content { padding: 16px 20px; }
-    .faq-item summary { padding: 16px 20px; font-size: 14px; }
-    .faq-a { padding: 0 20px 18px; }
+    .lead-msg-text { font-size: 14px; line-height: 2.3; }
+    .ab { padding: 28px 22px; }
+    .ab p { font-size: 13.5px; }
+
+    .o-row { grid-template-columns: 1fr; }
+    .o-row dt { padding: 10px 20px; }
+    .o-row dd { padding: 14px 20px; }
+
+    .voice-card { padding: 32px 22px 26px; }
+    .voice-name { margin-left: 26px; }
+
+    .mood-text { font-size: 14px; text-align: left; }
+    .mood-catch { font-size: 15px; }
 
     .cta { padding: 70px 20px; }
-    .btn-cta { padding: 16px 36px; font-size: 16px; }
+    .btn-cta { padding: 16px 34px; font-size: 15px; }
 
     .footer-top { grid-template-columns: 1fr; gap: 25px; }
     .sns-row { justify-content: space-around; gap: 8px; }
@@ -428,179 +390,205 @@
 
 <!-- ページヘッダー -->
 <div class="page-header">
-  <p class="page-header-eyebrow">JOIN US</p>
-  <h1>スタッフ・ボランティア募集</h1>
+  <p class="page-header-eyebrow">CAMP STAFF</p>
+  <h1>こどもたちのサポートする、<br>熱いキャンプスタッフを募集しています</h1>
 </div>
 
 <div class="breadcrumb">
   <div class="breadcrumb-container">
-    <a href="naturecore_top.html">ホーム</a> &gt; スタッフ・ボランティア募集
+    <a href="naturecore_top.html">HOME</a> &gt; スタッフ &gt; こどもたちのサポートする、熱いキャンプスタッフを募集しています
   </div>
 </div>
 
-<!-- メッセージ -->
-<section class="message">
+<!-- イントロ -->
+<section class="lead-msg">
   <div class="container">
-    <h2 class="section-title">子どもたちと一緒に、<span class="marker">成長</span>しませんか？</h2>
-    <p class="section-subtitle">MESSAGE</p>
-    <div class="message-box">
-      <div class="leaf">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M12 20V9"/><path d="M12 9C8.5 9 6 6.5 6 3c3.5 0 6 2.5 6 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/></svg>
-      </div>
+    <h2 class="section-title">キャンプスタッフ</h2>
+    <p class="section-subtitle">JOIN US</p>
+    <p class="lead-msg-text">
+      NPO法人 Nature coreでは、<br>
+      岐阜県郡上市をフィールドで、<br>
+      こどもの「生きる力」を育むため、<br>
+      郡上人が中心となって<br>
+      <span class="marker">『見守り教育』</span> を実践するフリーキャンプを実施しています
+    </p>
+  </div>
+</section>
+
+<!-- 紹介ブロック -->
+<section class="about-blocks">
+  <div class="container">
+    <div class="ab">
+      <h3>見守り教育とは・・・</h3>
       <p>
-        Naturecoreでは、子どもたちと一緒に<br>
-        自然のなかで遊び、学び、成長する仲間を募集しています。<br>
-        年齢・経験・資格は問いません。<br>
-        「子どもが好き」「自然が好き」<br>
-        そんな気持ちがあれば、誰でも歓迎です。
+        清流長良川やその支流を擁する自然豊かな里山、郡上市。
+      </p>
+      <p>
+        この郡上では、郡上の地域資源（自然・文化・人）を生かした、
+        昔ながらの教育があります。郡上の子どもには昔から自然の中で遊び、
+        高さ１２mの橋から川へ飛び込む文化が今も息づいています。
+      </p>
+      <p>
+        それは、親が子どもを信じ、見守りながら子育てをしてきたからです。
+        地域ぐるみで子どもたちを見守って育てるからこそ、
+        「生きる力」につながります。
+      </p>
+      <p>
+        <strong>これぞ、郡上流『見守り教育』。</strong>
+      </p>
+    </div>
+    <div class="ab">
+      <h3>こんなキャンプです</h3>
+      <p>
+        既存の決められたプログラムを実施するのではなく、
+        当日来る子どもたちと、やりたいことを一緒に考え、
+        この夏、最高の時間を共につくります。
+      </p>
+      <p>
+        過去のキャンプでは、川で川下りや探険、魚釣り、
+        森で秘密基地づくり、アウトドアクッキング、クラフト、
+        キャンプファイヤー、ドラム缶風呂などを行いました。
+      </p>
+    </div>
+    <div class="ab">
+      <h3>初めての方でも大丈夫</h3>
+      <p>
+        キャンプ始まるまでに、スタッフ同士が集まって、
+        事前スタッフ研修も実施しています。
+        当法人のスタッフを始め、
+        何度も入っている社会人や大学生スタッフが
+        丁寧に教えてくれます。
+      </p>
+    </div>
+    <div class="ab">
+      <h3>こんな人にピッタリ！</h3>
+      <p>
+        こどもや自然が好きな人・教員や保育士を目指している人・
+        こどもと携わる経験をしたい人・環境教育に興味がある人。
+        事前の研修がありますので、経験の有無は問いません。
+        <strong>情熱があればきっとスタッフとして活躍できます!!</strong>
       </p>
     </div>
   </div>
 </section>
 
-<!-- 募集する人 -->
-<section class="wanted">
+<!-- こどもキャンプ概要 -->
+<section class="outline">
   <div class="container">
-    <h2 class="section-title">こんな方を募集しています</h2>
-    <p class="section-subtitle">WANTED</p>
-    <div class="wanted-grid">
-      <div class="wanted-card">
-        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 9.3 16.5 14 18.3 21 12 17.3 5.7 21 7.5 14 2 9.3 9 9 12 2"/></svg>スタッフ(有償)</h3>
-        <ul>
-          <li>キャンプ・イベント企画運営に関わってくれる方</li>
-          <li>大学生・社会人(年齢不問)</li>
-          <li>週末・長期休暇に活動できる方</li>
-          <li>子どもと真剣に向き合える方</li>
-          <li>運転免許保有者(優遇)</li>
-        </ul>
+    <h2 class="section-title">こどもキャンプ<span class="marker">概要</span></h2>
+    <p class="section-subtitle">OUTLINE</p>
+    <dl class="outline-box">
+      <div class="o-row">
+        <dt>対象</dt>
+        <dd>小学生１年生から中学３年生</dd>
       </div>
-      <div class="wanted-card">
-        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1A5.5 5.5 0 0 0 20.8 4.6z"/></svg>ボランティア(無償)</h3>
-        <ul>
-          <li>イベント当日のサポート</li>
-          <li>高校生〜シニアまで歓迎</li>
-          <li>単発参加もOK</li>
-          <li>「やってみたい」気持ちが何より大切</li>
-          <li>事前研修あり、初心者も安心</li>
-        </ul>
+      <div class="o-row">
+        <dt>開催期間</dt>
+        <dd>
+          夏・冬・春休み
+          <ul>
+            <li>夏キャンプ（２泊３日・３泊４日・６泊７日：計11コース）</li>
+            <li>冬キャンプ（２泊３日：３コース）</li>
+            <li>春キャンプ（２泊３日：４コース）</li>
+          </ul>
+        </dd>
       </div>
+      <div class="o-row">
+        <dt>主な業務内容</dt>
+        <dd>
+          <ul>
+            <li>プログラムスタッフ（ プログラム進行業務全般）</li>
+            <li>マネジメントスタッフ （食事業務全般）</li>
+            <li>ボランティアスタッフ （こどもと遊ぶ）</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+    <div class="o-notes">
+      ※全コース参加希望の方優遇。もちろん１コースでの参加もOKです。<br>
+      ※キャンプ中の宿泊代・食事代・保険代は、当法人が負担します。（一日目の昼食は持参です。）<br>
+      ※４月からの新高校１年生は参加できません。）
     </div>
   </div>
 </section>
 
-<!-- 活動内容 -->
-<section class="activities">
-  <div class="container">
-    <h2 class="section-title">活動内容</h2>
-    <p class="section-subtitle">ACTIVITIES</p>
-    <div class="activity-grid">
-      <div class="activity-card">
-        <div class="activity-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></div>
-        <h3>こどもキャンプ運営</h3>
-        <p>夏休みなどの長期キャンプで、子どもたちと一緒に過ごします</p>
-      </div>
-      <div class="activity-card">
-        <div class="activity-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg></div>
-        <h3>プレーパーク運営</h3>
-        <p>地域イベントなどでの遊び場づくりをサポート</p>
-      </div>
-      <div class="activity-card">
-        <div class="activity-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <h3>学校プログラム補助</h3>
-        <p>学校向けの自然体験プログラムをスタッフと協力して運営</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 流れ -->
-<section class="flow">
-  <div class="container">
-    <h2 class="section-title">応募〜活動開始までの流れ</h2>
-    <p class="section-subtitle">FLOW</p>
-    <div class="flow-list">
-      <div class="flow-item">
-        <div class="flow-num">1</div>
-        <div class="flow-content">
-          <h4>応募フォーム入力</h4>
-          <p>下記の応募フォームから、お気軽にエントリーください</p>
-        </div>
-      </div>
-      <div class="flow-item">
-        <div class="flow-num">2</div>
-        <div class="flow-content">
-          <h4>面談・説明会</h4>
-          <p>オンラインまたは現地で、活動内容のご説明と双方理解の時間を</p>
-        </div>
-      </div>
-      <div class="flow-item">
-        <div class="flow-num">3</div>
-        <div class="flow-content">
-          <h4>研修・体験参加</h4>
-          <p>事前研修やイベントの見学・体験参加から始められます</p>
-        </div>
-      </div>
-      <div class="flow-item">
-        <div class="flow-num">4</div>
-        <div class="flow-content">
-          <h4>活動スタート！</h4>
-          <p>無理のないペースで、できる範囲から参加してください</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- スタッフの声 -->
+<!-- スタッフの体験談 -->
 <section class="voices">
   <div class="container">
-    <h2 class="section-title">スタッフ・ボランティアの声</h2>
+    <h2 class="section-title">スタッフの体験談</h2>
     <p class="section-subtitle">VOICE</p>
-    <div class="voice-grid">
-      <div class="voice-card">
-        <p class="voice-text">子どもたちの成長を間近で見られるのが、何よりの喜びです。自分自身も毎回学びをもらっています。</p>
-        <p class="voice-name">— 大学生スタッフ Aさん</p>
-      </div>
-      <div class="voice-card">
-        <p class="voice-text">退職後、何か社会と関わりたくて参加しました。子どもたちのエネルギーに毎回元気をもらっています。</p>
-        <p class="voice-name">— ボランティア Bさん(60代)</p>
-      </div>
+
+    <div class="voice-card">
+      <span class="voice-name">25歳（女性）</span>
+      <p class="voice-text">
+        2泊3日や、3泊4日など、様々なキャンプに参加させていただき、本当に良い経験をさせていただきました。スタッフのみなさんは優しい人ばかりで個性も強く毎日楽しく働くことができました。
+      </p>
+      <p class="voice-text">
+        休憩中やキャンプの準備中などに聞いたお話は、自分の将来について考えるきっかけとなる時が多く、学ぶことばかりでした。真剣な話もあれば、個人的な話もあり友人のように接していただけたことが本当に嬉しかったです。
+      </p>
+      <p class="voice-text">
+        キャンプでは、普段なかなか体験できない遊びが多く、自分が子供に戻った気分で、思い切り楽しむことができました。
+      </p>
+      <p class="voice-text">
+        今回のボラバイトを通して、自分の将来について考えるだけでなく、命の大切さや自然の面白さ、大切さなどたくさんのことに気付くことができ、本当に充実した日々を過ごすことができました。
+      </p>
+    </div>
+
+    <div class="voice-card">
+      <span class="voice-name">20歳（女性）</span>
+      <p class="voice-text">
+        初めてのボランティア、子ども、スタッフの方とうまく馴染めるか心配でした。ですが初めてあった時から笑顔で迎えてくださり、とても楽しい三日間を過ごす事が出来ました。子どもにたくさん名前を呼んでもらい、たくさん遊んで、本当に可愛いなあ、保育士になりたいなあという気持ちが一層高まりました。また、雪で思い切り遊んだり寝袋で寝たり、たくさん初めての体験ができて本当に嬉しかったです。
+      </p>
+      <p class="voice-text">
+        すっっごく楽しくて、次はもっとたくさんのことが出来るようになって、また参加したいと思いました☺
+      </p>
+    </div>
+
+    <div class="voice-card">
+      <span class="voice-name">22歳（女性）</span>
+      <p class="voice-text">
+        子どもが自主自立の精神を持って、活動することで、他者とのコミュニケーションが生まれたり、計画を立てる力ができると感じました。
+      </p>
+      <p class="voice-text">
+        また、このようなキャンプを公立小学校の林間学校に取り入れるにはどうしたら良いか、自主自立の力を身につけさせるにはどのような学校教育をしたら良いかなど、教育学部に通う生徒として、このような疑問を追究していきたいと感じました。冬キャンプ、ありがとうございました！
+      </p>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
+<!-- スタッフの雰囲気 -->
+<section class="mood">
   <div class="container">
-    <h2 class="section-title">よくあるご質問</h2>
-    <p class="section-subtitle">FAQ</p>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>特別な資格は必要ですか？</summary>
-        <div class="faq-a"><p>特別な資格は不要です。子どもと自然が好きという気持ちが何より大切です。研修もありますので、初心者の方も安心してご参加いただけます。</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>どのくらいの頻度で活動できますか？</summary>
-        <div class="faq-a"><p>月1回の単発参加から、月数回の定期参加まで、ご自身のペースに合わせて活動いただけます。</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>遠方からでも参加できますか？</summary>
-        <div class="faq-a"><p>もちろんです。現地までの交通費補助制度もありますので、まずはご相談ください。</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>学生でも応募できますか？</summary>
-        <div class="faq-a"><p>はい。高校生・大学生のスタッフ・ボランティアも多数活躍しています。長期休暇を活用してご参加ください。</p></div>
-      </details>
-    </div>
+    <h2 class="section-title">スタッフの<span class="marker">雰囲気</span></h2>
+    <p class="section-subtitle">ATMOSPHERE</p>
+    <p class="mood-text">
+      約４５名のこどもたちとワキアイアイ楽しいキャンプです。
+    </p>
+    <p class="mood-text">
+      子どものやりたい気持ちを優先し、「川遊び」・「森遊び」・「魚釣り」・「工作」・「おやつづくり」などなど、
+    </p>
+    <p class="mood-text">
+      子どもたちと一緒にあそびます!!キャンプ以外でも大学生同士で、郡上踊りにいったり、川遊び＆BBQをしたりして、休日でも楽しめます!!
+    </p>
+    <p class="mood-catch">
+      そしてなにより、こどもたちの全開の笑顔と笑い声<br>
+      心も体も元気いっぱいになりますよ（＾０＾）
+    </p>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta">
   <div class="container">
-    <h2>一緒に、子どもたちの未来をつくろう</h2>
-    <p>あなたの参加をお待ちしています</p>
-    <a href="https://naturecore.one/contact/" class="btn-cta">応募フォームはこちら</a>
+    <h2>あなたとお会いできる日を<br>楽しみにしています！！</h2>
+    <p>
+      LINEもしくは、メールフォームからのご登録をお願いします<br>
+      登録後に、募集案内の情報をお送りします。
+    </p>
+    <div class="btn-row">
+      <a href="https://line.me/R/ti/p/@kld3139z" class="btn-cta" target="_blank" rel="noopener noreferrer">LINE＠ご登録はコチラ</a>
+      <a href="https://naturecore.one/contact/" class="btn-cta form">メールフォームはこちら</a>
+    </div>
   </div>
 </section>
 
@@ -614,17 +602,17 @@
       <div class="footer-sns">
         <h4>SNS / BLOG</h4>
         <div class="sns-row">
-          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook" target="_blank" rel="noopener noreferrer">
-            <img src="images/facebook.png" alt="Facebook">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="フェイスブック" target="_blank" rel="noopener noreferrer">
+            <img src="images/facebook.png" alt="フェイスブック">
           </a>
-          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="images/instagram.png" alt="Instagram">
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="インスタ" target="_blank" rel="noopener noreferrer">
+            <img src="images/instagram.png" alt="インスタ">
           </a>
           <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE" target="_blank" rel="noopener noreferrer">
             <img src="images/line.png" alt="LINE">
           </a>
-          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog" target="_blank" rel="noopener noreferrer">
-            <img src="images/blog.png" alt="Blog">
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="BLOG" target="_blank" rel="noopener noreferrer">
+            <img src="images/blog.png" alt="BLOG">
           </a>
         </div>
       </div>

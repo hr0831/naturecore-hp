@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>学校関係者の方へ | NPO法人 Naturecore</title>
-<meta name="description" content="修学旅行・宿泊学習・校外学習に、郡上の自然を活かした教育旅行・団体向け自然体験プログラムをご提案します。">
+<title>教育旅行・団体旅行用、自然体験プログラム | NPO法人 Naturecore</title>
+<meta name="description" content="小学校・中学校・高等学校の修学旅行、林間学校、一般団体や子供会の旅行、ゼミ／サークル、スポーツ合宿など、郡上の様々な自然体験プログラムをご提供しております。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'メイリオ', Meiryo, sans-serif;
     color: #2C3E33; background: #FAFBF8; line-height: 1.9;
@@ -33,6 +33,7 @@
     --sun-deep: #E8AC3D;
     --earth: #E8DCC4;
     --berry: #C97B5F;
+    --berry-deep: #A85E44;
     --base: #FAFBF8;
     --text: #2C3E33;
     --gray: #6B7568;
@@ -102,8 +103,8 @@
     content: ''; width: 26px; height: 1px; background: currentColor; opacity: 0.55;
   }
   .page-header h1 {
-    font-size: clamp(26px, 4vw, 40px); font-weight: 900;
-    letter-spacing: 0.06em; color: var(--text);
+    font-size: clamp(22px, 3.4vw, 36px); font-weight: 900;
+    letter-spacing: 0.05em; color: var(--text);
   }
 
   /* ===== パンくず ===== */
@@ -120,7 +121,7 @@
   .container { max-width: 1000px; margin: 0 auto; }
   .section-title {
     text-align: center;
-    font-size: clamp(24px, 3.5vw, 32px);
+    font-size: clamp(23px, 3.5vw, 32px);
     color: var(--text);
     margin-bottom: 14px;
     font-weight: 900;
@@ -143,140 +144,132 @@
   .section-subtitle::before { content: '― '; }
   .section-subtitle::after { content: ' ―'; }
 
-  /* ===== コンセプト ===== */
-  .concept { background: var(--white); }
-  .concept-text {
-    max-width: 700px; margin: 0 auto; text-align: center;
-    font-size: 16px; line-height: 2.4; color: var(--gray);
+  /* ===== イントロ ===== */
+  .intro { background: var(--white); }
+  .intro-text {
+    max-width: 760px; margin: 0 auto; text-align: center;
+    font-size: 15px; line-height: 2.3; color: var(--gray);
   }
+  .intro-text strong { color: var(--text); }
 
-  /* ===== プログラム例 ===== */
-  .programs { background: var(--base); }
-  .program-list {
-    max-width: 820px; margin: 0 auto;
-    display: grid; gap: 22px;
+  /* ===== 体験プログラム一覧 ===== */
+  .taiken-index { background: var(--base); }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    max-width: 900px; margin: 0 auto;
   }
-  .program-card {
-    background: white; padding: 36px 40px; border-radius: 18px;
-    border: 1px solid var(--border);
+  .cat-card {
+    background: white; border: 1px solid var(--border);
     border-top: 5px solid var(--river);
+    border-radius: 16px; padding: 24px 26px;
+  }
+  .cat-card.c-yama { border-top-color: var(--mountain); }
+  .cat-card.c-doukutsu { border-top-color: var(--berry); }
+  .cat-card.c-tanbo { border-top-color: var(--sun-deep); }
+  .cat-card.c-craft { border-top-color: var(--river-deep); }
+  .cat-card h3 {
+    font-size: 17px; font-weight: 900; color: var(--text); margin-bottom: 12px;
+  }
+  .cat-card ul li { border-bottom: 1px solid rgba(200,212,208,0.35); }
+  .cat-card ul li:last-child { border-bottom: none; }
+  .cat-card ul li a {
+    display: block; padding: 8px 2px 8px 20px; font-size: 13.5px; color: var(--gray);
+    position: relative;
+  }
+  .cat-card ul li a::before {
+    content: '▸'; position: absolute; left: 2px; color: var(--river);
+  }
+  .cat-card.c-yama ul li a::before { color: var(--mountain); }
+  .cat-card.c-doukutsu ul li a::before { color: var(--berry); }
+  .cat-card.c-tanbo ul li a::before { color: var(--sun-deep); }
+  .cat-card.c-craft ul li a::before { color: var(--river-deep); }
+  .cat-card ul li a:hover { color: var(--text); padding-left: 24px; }
+
+  /* ===== カテゴリセクション ===== */
+  .cat-section { padding: 80px 20px; }
+  .cat-section:nth-of-type(odd) { background: var(--white); }
+  .cat-title {
+    max-width: 900px; margin: 0 auto 36px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; color: var(--text);
+  }
+  .cat-title::before {
+    content: ''; width: 10px; height: 34px; border-radius: 5px;
+    background: var(--river); flex-shrink: 0;
+  }
+  .cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .cat-section.s-yama .cat-title::before { background: var(--mountain); }
+  .cat-section.s-doukutsu .cat-title::before { background: var(--berry); }
+  .cat-section.s-tanbo .cat-title::before { background: var(--sun-deep); }
+  .cat-section.s-craft .cat-title::before { background: var(--river-deep); }
+
+  .program {
+    max-width: 900px; margin: 0 auto 30px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 18px; padding: 38px 42px;
     box-shadow: 0 3px 14px rgba(44,62,51,0.04);
-    transition: 0.3s;
   }
-  .program-card:nth-child(2) { border-top-color: var(--mountain); }
-  .program-card:nth-child(3) { border-top-color: var(--sun-deep); }
-  .program-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(44,62,51,0.08); }
-  .program-card .target {
-    display: inline-block;
-    border: 1px solid var(--river); color: var(--river-deep);
-    padding: 3px 14px; border-radius: 15px; font-size: 12px;
-    font-weight: 700; margin-bottom: 14px;
+  .cat-section:nth-of-type(odd) .program { background: var(--base); }
+  .program:last-child { margin-bottom: 0; }
+  .program h3 {
+    font-size: clamp(18px, 2.3vw, 22px); font-weight: 900; color: var(--text);
+    margin-bottom: 14px;
   }
-  .program-card:nth-child(2) .target { border-color: var(--mountain); color: var(--mountain-deep); }
-  .program-card:nth-child(3) .target { border-color: var(--sun-deep); color: #B8860B; }
-  .program-card h3 {
-    color: var(--text); font-size: 19px; margin-bottom: 12px; font-weight: 900;
-    display: flex; align-items: center;
-  }
-  .program-card h3 .ico { color: var(--river); }
-  .program-card:nth-child(2) h3 .ico { color: var(--mountain); }
-  .program-card:nth-child(3) h3 .ico { color: var(--sun-deep); }
-  .program-card > p { font-size: 14px; line-height: 2; color: var(--gray); }
-  .program-card ul { margin-top: 16px; }
-  .program-card ul li {
-    padding: 7px 0 7px 26px; position: relative; font-size: 13px;
-    color: var(--gray);
-    border-bottom: 1px solid rgba(200,212,208,0.35);
-  }
-  .program-card ul li:last-child { border-bottom: none; }
-  .program-card ul li::before {
-    content: '✓'; position: absolute; left: 2px;
-    color: var(--mountain); font-weight: bold;
-  }
+  .program .desc { font-size: 14.5px; color: var(--gray); line-height: 2.1; margin-bottom: 26px; }
 
-  /* ===== 流れ ===== */
-  .flow { background: var(--white); }
-  .flow-list { max-width: 680px; margin: 0 auto; }
-  .flow-item {
-    display: flex; align-items: flex-start; gap: 22px;
-    position: relative; padding-bottom: 30px;
+  .program-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
   }
-  .flow-item:last-child { padding-bottom: 0; }
-  .flow-item::before {
-    content: ''; position: absolute; left: 26px; top: 54px; bottom: 4px;
-    width: 2px; background: var(--border);
+  .p-block h4 {
+    font-size: 14px; font-weight: 700; color: white;
+    background: var(--river); display: inline-block;
+    padding: 3px 14px; border-radius: 14px; margin-bottom: 12px;
   }
-  .flow-item:last-child::before { display: none; }
-  .flow-num {
-    flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%;
-    background: white; border: 2px solid var(--river); color: var(--river);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 19px; position: relative; z-index: 1;
-    font-family: 'Zen Maru Gothic', sans-serif;
+  .s-yama .p-block h4 { background: var(--mountain); }
+  .s-doukutsu .p-block h4 { background: var(--berry); }
+  .s-tanbo .p-block h4 { background: var(--sun-deep); }
+  .s-craft .p-block h4 { background: var(--river-deep); }
+  .p-block + .p-block { margin-top: 22px; }
+  .p-block ul li {
+    font-size: 13.5px; color: var(--gray); padding: 6px 0 6px 22px;
+    position: relative; border-bottom: 1px solid rgba(200,212,208,0.3);
   }
-  .flow-content {
-    flex: 1; background: var(--base); padding: 20px 26px; border-radius: 14px;
-    border: 1px solid var(--border);
+  .p-block ul li:last-child { border-bottom: none; }
+  .p-block ul li::before {
+    content: '✓'; position: absolute; left: 0; color: var(--mountain); font-weight: bold;
   }
-  .flow-content h4 { color: var(--text); font-size: 16px; margin-bottom: 4px; font-weight: 700; }
-  .flow-content p { font-size: 14px; color: var(--gray); }
+  .p-block ul.sched li::before { content: ''; }
+  .p-block ul.sched li { padding-left: 4px; }
+  .p-block ul.sched li .t {
+    display: inline-block; min-width: 58px; font-weight: 700;
+    color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .p-block ul.sub li::before { content: '・'; color: var(--gray); font-weight: 400; }
+  .p-block .sub-head {
+    margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--text);
+  }
+  .p-note { margin-top: 18px; font-size: 12.5px; color: var(--gray); }
 
-  /* ===== 料金表 ===== */
-  .price { background: var(--base); }
-  .price-table {
-    max-width: 680px; margin: 0 auto; background: white;
-    border-radius: 16px; overflow: hidden;
-    border: 1px solid var(--border);
+  .top-link {
+    max-width: 900px; margin: 26px auto 0; text-align: right;
   }
-  .price-row {
-    display: grid; grid-template-columns: 1fr 1fr;
-    padding: 18px 28px; border-bottom: 1px solid rgba(200,212,208,0.45);
-    font-size: 15px;
+  .top-link a {
+    font-size: 13px; font-weight: 700; color: var(--river-deep);
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .price-row:last-child { border-bottom: none; }
-  .price-row:nth-child(odd):not(.header) { background: rgba(250,251,248,0.7); }
-  .price-row.header {
-    background: var(--river-deep); color: white; font-weight: bold;
-  }
-  .price-row .label { color: var(--text); font-weight: 600; }
-  .price-row.header .label { color: white; }
-  .price-note {
-    text-align: center; font-size: 13px; color: var(--gray);
-    margin-top: 22px; line-height: 2;
-  }
+  .top-link a::before { content: '↑'; }
+  .top-link a:hover { text-decoration: underline; }
 
-  /* ===== 実績 ===== */
-  .results { background: var(--white); }
-  .result-list {
-    max-width: 780px; margin: 0 auto;
-    background: var(--base); padding: 20px 40px; border-radius: 18px;
-    border: 1px solid var(--border);
-  }
-  .result-list ul li {
-    padding: 14px 0 14px 34px; position: relative;
-    border-bottom: 1px solid rgba(200,212,208,0.45); font-size: 14px;
-    color: var(--gray);
-  }
-  .result-list ul li:last-child { border-bottom: none; }
-  .result-list ul li::before {
-    content: ''; position: absolute; left: 0; top: 17px;
-    width: 20px; height: 20px;
-    background-color: var(--river);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l7-4 7 4v14'/%3E%3Cpath d='M9 21v-6h6v6'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M5 21V7l7-4 7 4v14'/%3E%3Cpath d='M9 21v-6h6v6'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
-
-  /* ===== CTA ===== */
-  .cta {
+  /* ===== お申込み ===== */
+  .apply {
     background: linear-gradient(135deg, var(--river) 0%, var(--river-deep) 100%);
     color: white; text-align: center; padding: 96px 20px;
   }
-  .cta h2 {
+  .apply h2 {
     font-size: clamp(23px, 3vw, 30px); margin-bottom: 16px; color: white;
     font-weight: 900; letter-spacing: 0.04em;
   }
-  .cta p { margin-bottom: 34px; font-size: 15px; opacity: 0.92; }
-  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .apply p { margin-bottom: 34px; font-size: 16px; font-weight: 600; }
   .btn-cta {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--sun); color: var(--text);
@@ -291,13 +284,29 @@
     background: var(--sun-deep);
   }
   .btn-cta:hover::after { transform: translateX(4px); }
-  .btn-outline {
-    display: inline-flex; align-items: center;
-    background: transparent; color: white;
-    padding: 17px 40px; border-radius: 50px; font-weight: bold;
-    font-size: 15px; border: 2px solid rgba(255,255,255,0.85); transition: 0.3s;
+
+  /* ===== お問合せ先 ===== */
+  .contact-info { background: var(--white); }
+  .info-table {
+    max-width: 760px; margin: 0 auto;
+    background: var(--base); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
   }
-  .btn-outline:hover { background: white; color: var(--river-deep); }
+  .info-row {
+    display: grid; grid-template-columns: 140px 1fr;
+    border-bottom: 1px solid rgba(200,212,208,0.45);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row dt {
+    background: var(--river-deep); color: white;
+    padding: 16px 20px; font-size: 13.5px; font-weight: 700;
+    display: flex; align-items: center;
+  }
+  .info-row dd {
+    padding: 16px 24px; font-size: 14px; color: var(--gray); line-height: 1.9;
+  }
+  .info-row dd a { color: var(--river-deep); font-weight: 700; text-decoration: underline; }
+  .info-row dd .note { display: block; font-size: 12.5px; margin-top: 4px; }
 
   /* ===== フッター ===== */
   footer { background: #2C2419; color: white; padding: 50px 20px 20px; }
@@ -352,28 +361,31 @@
     .menu-toggle { display: block; line-height: 1; }
   }
 
+  @media (max-width: 900px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (max-width: 768px) {
     header { padding: 12px 18px; }
     .logo img { height: 42px; }
 
     .page-header { margin-top: 66px; padding: 46px 20px 40px; }
-    .page-header h1 { font-size: 22px; }
+    .page-header h1 { font-size: 20px; line-height: 1.6; }
 
     .breadcrumb { padding: 12px 20px; }
     section { padding: 64px 15px; }
+    .cat-section { padding: 56px 15px; }
 
-    .concept-text { font-size: 14px; line-height: 2.2; }
-    .program-card { padding: 28px 22px; }
-    .flow-item { gap: 15px; padding-bottom: 24px; }
-    .flow-item::before { left: 21px; top: 46px; }
-    .flow-num { width: 44px; height: 44px; font-size: 16px; }
-    .flow-content { padding: 16px 20px; }
-    .price-row { padding: 14px 18px; font-size: 13px; }
-    .result-list { padding: 12px 22px; }
+    .intro-text { font-size: 14px; line-height: 2.2; text-align: left; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .program { padding: 26px 20px; }
+    .program-cols { grid-template-columns: 1fr; gap: 20px; }
 
-    .cta { padding: 70px 20px; }
+    .apply { padding: 70px 20px; }
     .btn-cta { padding: 16px 36px; font-size: 16px; }
-    .btn-outline { padding: 14px 30px; font-size: 14px; }
+
+    .info-row { grid-template-columns: 1fr; }
+    .info-row dt { padding: 10px 20px; }
 
     .footer-top { grid-template-columns: 1fr; gap: 25px; }
     .sns-row { justify-content: space-around; gap: 8px; }
@@ -406,174 +418,634 @@
 
 <!-- ページヘッダー -->
 <div class="page-header">
-  <p class="page-header-eyebrow">FOR SCHOOLS</p>
-  <h1>学校関係者の方へ</h1>
+  <p class="page-header-eyebrow">FOR GROUPS</p>
+  <h1>教育旅行・団体旅行用、自然体験プログラム</h1>
 </div>
 
 <div class="breadcrumb">
   <div class="breadcrumb-container">
-    <a href="naturecore_top.html">ホーム</a> &gt; 学校関係者の方へ
+    <a href="naturecore_top.html">HOME</a> &gt; 教育旅行・団体旅行用、自然体験プログラム
   </div>
 </div>
 
-<!-- コンセプト -->
-<section class="concept">
+<!-- イントロ -->
+<section class="intro">
   <div class="container">
-    <h2 class="section-title">生徒の心に残る、<span class="marker">自然体験</span>を</h2>
-    <p class="section-subtitle">CONCEPT</p>
-    <p class="concept-text">
-      修学旅行・宿泊学習・校外学習など、<br>
-      学校行事のなかで「生きた学び」を提供します。<br>
-      自然環境のなかでの体験は、教室では得られない<br>
-      気づきと成長の機会となります。
+    <h2 class="section-title">Naturecoreオリジナル<br>団体様の<span class="marker">自然体験プログラム</span></h2>
+    <p class="section-subtitle">PROGRAM</p>
+    <p class="intro-text">
+      小学校、中学校、高等学校の修学旅行、林間学校、一般団体や子供会の旅行、<br>
+      ゼミ／サークル、スポーツ合宿など、郡上の様々な自然体験プログラムをご提供しております。<br>
+      <strong>20名以上から受入れいたします。</strong><br>
+      以下の情報をご確認の上、お申込フォームからお申込ください。
     </p>
   </div>
 </section>
 
-<!-- プログラム例 -->
-<section class="programs">
+<!-- 体験プログラム 一覧 -->
+<section class="taiken-index" id="taiken">
   <div class="container">
-    <h2 class="section-title">プログラム例</h2>
-    <p class="section-subtitle">PROGRAMS</p>
-    <div class="program-list">
-      <div class="program-card">
-        <span class="target">小学校 5・6年生</span>
-        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>自然体験宿泊学習(1泊2日)</h3>
-        <p>清流での川遊び、森林散策、野外炊飯など、自然のなかで仲間と協力する力を育みます。</p>
+    <h2 class="section-title">体験プログラム</h2>
+    <p class="section-subtitle">MENU</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <h3>川系</h3>
         <ul>
-          <li>川での自然観察・水生生物調査</li>
-          <li>森林散策・植物観察</li>
-          <li>野外炊飯・キャンプファイヤー</li>
-          <li>振り返り・グループワーク</li>
+          <li><a href="#kawa-asobi">川あそび体験</a></li>
+          <li><a href="#kawa-canoe">カヌー＆ボート体験</a></li>
+          <li><a href="#kawa-tsuri">釣り＆魚つかみ体験</a></li>
         </ul>
       </div>
-      <div class="program-card">
-        <span class="target">中学校 修学旅行</span>
-        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h3.5L4 19h16l-4.5-7H19L12 2z"/><path d="M12 22v-3"/></svg>SDGs体験プログラム(2泊3日)</h3>
-        <p>地域の自然・産業を学びながら、持続可能な社会について考える探究型プログラム。</p>
+      <div class="cat-card c-yama">
+        <h3>山系</h3>
         <ul>
-          <li>清流の生態系学習</li>
-          <li>地域の伝統工芸体験</li>
-          <li>SDGsをテーマにしたディスカッション</li>
-          <li>成果発表会</li>
+          <li><a href="#yama-ryoushi">猟師体験</a></li>
+          <li><a href="#yama-baum">ジャンボバームクーヘン作り体験</a></li>
         </ul>
       </div>
-      <div class="program-card">
-        <span class="target">高校 探究学習</span>
-        <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg>フィールドワーク型プログラム(日帰り〜)</h3>
-        <p>環境問題・地域課題をテーマにした探究学習をサポート。事前事後学習も含めて設計可能。</p>
+      <div class="cat-card c-doukutsu">
+        <h3>洞窟系</h3>
         <ul>
-          <li>テーマ設定の相談</li>
-          <li>現地フィールドワーク</li>
-          <li>地域住民へのインタビュー</li>
-          <li>研究発表サポート</li>
+          <li><a href="#doukutsu-caving">ケイビング（洞窟探検）</a></li>
+          <li><a href="#doukutsu-mystery">ミステリー洞窟と火起こし体験</a></li>
+        </ul>
+      </div>
+      <div class="cat-card c-tanbo">
+        <h3>田んぼ系</h3>
+        <ul>
+          <li><a href="#tanbo-doronko">どろんこ体験</a></li>
+          <li><a href="#tanbo-taue">田植え体験</a></li>
+        </ul>
+      </div>
+      <div class="cat-card c-craft">
+        <h3>クラフト系</h3>
+        <ul>
+          <li><a href="#craft-shika">鹿角アクセサリーづくり</a></li>
+          <li><a href="#craft-paracord">パラコードストラップづくり</a></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 流れ -->
-<section class="flow">
+<!-- 川系 -->
+<section class="cat-section s-kawa">
   <div class="container">
-    <h2 class="section-title">ご利用までの流れ</h2>
-    <p class="section-subtitle">FLOW</p>
-    <div class="flow-list">
-      <div class="flow-item">
-        <div class="flow-num">1</div>
-        <div class="flow-content">
-          <h4>お問合せ・資料請求</h4>
-          <p>まずはお気軽にご連絡ください。資料をお送りいたします</p>
+    <h2 class="cat-title">川系</h2>
+
+    <div class="program" id="kawa-asobi">
+      <h3>川あそび体験</h3>
+      <p class="desc">
+        清流のエメラルグリーンの川で思いっきり川遊びをしよう！<br>
+        川を探検したり、伝統漁法の網を使って魚とりや川に飛び込んだり、川を満喫しよう！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜40名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時にはケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>水着（濡れてもよい服装）</li>
+              <li>アックアシューズ（クロックス×）<br>かかとのあるものが良い</li>
+              <li>着替え・タオル</li>
+              <li>飲み物</li>
+            </ul>
+            <p class="sub-head">あったら便利なもの</p>
+            <ul class="sub">
+              <li>水中メガネ（ゴーグル）</li>
+              <li>シュノーケル</li>
+              <li>雨具（雨天時にあると安心）</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:10</span>着替え・移動</li>
+              <li><span class="t">9:30</span>川遊び体験（沢探険・魚とりなど）</li>
+              <li><span class="t">10:30</span>休憩</li>
+              <li><span class="t">11:10</span>川遊びつづき</li>
+              <li><span class="t">11:30</span>移動・着替え</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="flow-item">
-        <div class="flow-num">2</div>
-        <div class="flow-content">
-          <h4>ご相談・カスタマイズ</h4>
-          <p>学年・人数・目的に合わせて、最適なプログラムをご提案</p>
+    </div>
+
+    <div class="program" id="kawa-canoe">
+      <h3>カヌー＆ボート体験</h3>
+      <p class="desc">
+        自然豊かな湖で、1人乗り用カヌーで探検したり、みんなで力を合わせてボートを乗りこなそう！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜40名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時にはケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>水着（濡れてもよい服装）</li>
+              <li>アックアシューズ（クロックスOK）</li>
+              <li>着替え・タオル</li>
+              <li>飲み物</li>
+              <li>雨具（雨天時にあると安心）</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:10</span>着替え・移動</li>
+              <li><span class="t">9:30</span>カヌー＆ボート体験</li>
+              <li><span class="t">11:30</span>カヌー＆ボートレクレーション</li>
+              <li><span class="t">11:30</span>移動・着替え</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="flow-item">
-        <div class="flow-num">3</div>
-        <div class="flow-content">
-          <h4>下見・打ち合わせ</h4>
-          <p>必要に応じて、教員の方の下見をご案内します</p>
+    </div>
+
+    <div class="program" id="kawa-tsuri">
+      <h3>釣り＆魚つかみ体験</h3>
+      <p class="desc">
+        田舎の小川で魚釣り&amp;魚つかみ！獲った魚は、自分でさばいて塩焼きにして食べられます！<br>
+        命のありがたさを学びます！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時にはケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>動きやすい服装</li>
+              <li>アックアシューズ（クロックスOK）</li>
+              <li>着替え・タオル</li>
+              <li>飲み物</li>
+              <li>雨具（雨天時にあると安心）</li>
+            </ul>
+            <p class="p-note">＊魚つかみのときに濡れることがあります。心配な方は着替えをご用意ください。</p>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>魚釣り体験</li>
+              <li><span class="t">10:15</span>魚つかみ体験（魚をさばく体験含む）</li>
+              <li><span class="t">11:00</span>魚を焼く</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="flow-item">
-        <div class="flow-num">4</div>
-        <div class="flow-content">
-          <h4>ご契約・準備</h4>
-          <p>事前資料・しおり原稿などもサポートいたします</p>
+    </div>
+
+    <p class="top-link"><a href="#taiken">Topへ</a></p>
+  </div>
+</section>
+
+<!-- 山系 -->
+<section class="cat-section s-yama">
+  <div class="container">
+    <h2 class="cat-title">山系</h2>
+
+    <div class="program" id="yama-ryoushi">
+      <h3>猟師体験</h3>
+      <p class="desc">
+        現役猟師と一緒に野生動物の生態や捕獲の仕方、猟師がどのようにして獲物を狙って仕留めるのか、<br>
+        エアソフトガンを使って学び、みんなで射撃大会もしよう！<br>
+        鹿肉のフランクも試食できるよ！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時にはトレッキングが猟師クイズに変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>動きやすい服装</li>
+              <li>軍手</li>
+              <li>帽子</li>
+              <li>飲み物</li>
+              <li>雨具</li>
+            </ul>
+            <p class="sub-head">あると便利なもの</p>
+            <ul class="sub">
+              <li>虫除けスプレー（長袖長ズボンの服装が一番の虫除けになります。</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>トレッキング体験</li>
+              <li><span class="t">10:15</span>わな体験</li>
+              <li><span class="t">10:45</span>射撃体験</li>
+              <li><span class="t">11:45</span>鹿肉フランク試食</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div class="flow-item">
-        <div class="flow-num">5</div>
-        <div class="flow-content">
-          <h4>当日実施・報告</h4>
-          <p>経験豊富なスタッフが安全に運営。実施後にレポートをお送りします</p>
+    </div>
+
+    <div class="program" id="yama-baum">
+      <h3>ジャンボバームクーヘン作り体験</h3>
+      <p class="desc">
+        自ら竹の間伐を行い生地を作って、火起こし、竹の棒に一層一層、ていねいにおいしい生地を巻き付けて<br>
+        年輪に刻まれた手作りバームクーヘンを作ります。どんだけ大きなバームクーヘンができるかな
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時には運動会テントの下で実施）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>動きやすい服装</li>
+              <li>軍手</li>
+              <li>帽子</li>
+              <li>飲み物</li>
+              <li>雨具</li>
+            </ul>
+            <p class="sub-head">あると便利なもの</p>
+            <ul class="sub">
+              <li>虫除けスプレー（長袖長ズボンの服装が一番の虫除けになります。</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>竹の間伐体験</li>
+              <li><span class="t">9:45</span>火起こし</li>
+              <li><span class="t">10:00</span>バームクーヘンづくり</li>
+              <li><span class="t">11:30</span>焼き上がり・試食</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="top-link"><a href="#taiken">Topへ</a></p>
+  </div>
+</section>
+
+<!-- 洞窟系 -->
+<section class="cat-section s-doukutsu">
+  <div class="container">
+    <h2 class="cat-title">洞窟系</h2>
+
+    <div class="program" id="doukutsu-caving">
+      <h3>ケイビング体験（洞窟体験）</h3>
+      <p class="desc">
+        大自然がつくる壮大なスケールの鍾乳洞を体感しながら、普段は入れない鍾乳洞の深部に全身を使って潜入します。<br>
+        貴重な鍾乳石や珍しい生き物に出会えるかも！？郡上の地場産業の食品サンプル作り体験もできます！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：美山鍾乳洞（大雨時実施可能）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>汚れてもよい服装</li>
+              <li>軍手</li>
+              <li>帽子</li>
+              <li>飲み物</li>
+            </ul>
+            <p class="sub-head">あると便利なもの</p>
+            <ul class="sub">
+              <li>着替え・雨具</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:10</span>食品サンプルづくり</li>
+              <li><span class="t">10:10</span>ケイビング体験</li>
+              <li><span class="t">11:30</span>着替え</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program" id="doukutsu-mystery">
+      <h3>ミステリー洞窟と火起こし体験</h3>
+      <p class="desc">
+        縄文人が住んでいた！？居住跡の鍾乳洞を洞窟クイズに答えながら探検！<br>
+        縄文人も火を使って生活していたので、ライターなどを使わず、みんなで協力して火おこそう！<br>
+        火が起きたチームから、マシュマロを焼いて食べよう！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：大滝鍾乳洞（大雨時はケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>汚れてもよい服装</li>
+              <li>軍手</li>
+              <li>帽子</li>
+              <li>飲み物</li>
+            </ul>
+            <p class="sub-head">あると便利なもの</p>
+            <ul class="sub">
+              <li>虫除けスプレー（長袖長ズボンの服装が一番の虫除けになります。</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>ミステリー洞窟探検</li>
+              <li><span class="t">10:30</span>火起こし器で火起こし体験</li>
+              <li><span class="t">11:30</span>たき火でマシュマロ焼き</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="top-link"><a href="#taiken">Topへ</a></p>
+  </div>
+</section>
+
+<!-- 田んぼ系 -->
+<section class="cat-section s-tanbo">
+  <div class="container">
+    <h2 class="cat-title">田んぼ系</h2>
+
+    <div class="program" id="tanbo-doronko">
+      <h3>どろんこ体験</h3>
+      <p class="desc">
+        汚れるのなんてお構いなし！おもいっきり泥んこになろう！<br>
+        ムカデ競争や綱引き、泥投げ大会など、泥の中でしかできない遊びを体感しよう！<br>
+        全身泥だらけになると美肌効果があるかも！？
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時はケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>水着</li>
+              <li>汚れてもよい服装（最後に捨ててもOK）</li>
+              <li>サンダル（クロックスOK）</li>
+              <li>着替え・タオル</li>
+              <li>ゴーグル</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:30</span>会場の石拾い（ケガ防止）</li>
+              <li><span class="t">9:45</span>どろんこ体験<br><span class="t"></span>班対抗ゲーム（ムカデリレー・綱引きなど）</li>
+              <li><span class="t">11:00</span>着替え・片付け</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program" id="tanbo-taue">
+      <h3>田植え体験</h3>
+      <p class="desc">
+        みんながいつも食べてるお米を、お百姓さんの親切丁寧な指導の下、田植えに挑戦してみよう！<br>
+        お米を育てる大変さやありがたさを体験しよう！最後に、お米で作って岐阜名物の五平餅を食べよう！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜80名</li>
+              <li>時間：約３時間</li>
+              <li>場所：屋外（大雨時はケイビング体験に変更）</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>水着</li>
+              <li>汚れてもよい服と靴下（最後に捨ててもOK）</li>
+              <li>サンダル（クロックスOK）</li>
+              <li>着替え・タオル</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション・着替え</li>
+              <li><span class="t">9:30</span>田植え体験</li>
+              <li><span class="t">11:00</span>着替え</li>
+              <li><span class="t">11:30</span>五平餅試食</li>
+              <li><span class="t">12:00</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="top-link"><a href="#taiken">Topへ</a></p>
+  </div>
+</section>
+
+<!-- クラフト系 -->
+<section class="cat-section s-craft">
+  <div class="container">
+    <h2 class="cat-title">クラフト系</h2>
+
+    <div class="program" id="craft-shika">
+      <h3>鹿角アクセサリーづくり</h3>
+      <p class="desc">
+        山の恵み、鹿さん角を使ってお洒落なアクセサリーを作ろう！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜40名</li>
+              <li>時間：約1.5時間</li>
+              <li>場所：屋内</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>動きやすい服装</li>
+              <li>飲み物</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>鹿角アクセサリーづくり<br><span class="t"></span>（削る・ニスを塗る・紐を通す）</li>
+              <li><span class="t">10:30</span>体験終了</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="program" id="craft-paracord">
+      <h3>パラコードストラップづくり</h3>
+      <p class="desc">
+        パラシュートに使われる丈夫でカラフルなヒモ(パラコード)をつかってお洒落なストラップづくり！
+      </p>
+      <div class="program-cols">
+        <div>
+          <div class="p-block">
+            <h4>基本情報</h4>
+            <ul>
+              <li>人数：20〜40名</li>
+              <li>時間：約1.5時間</li>
+              <li>場所：屋内</li>
+            </ul>
+          </div>
+          <div class="p-block">
+            <h4>持ち物</h4>
+            <ul>
+              <li>動きやすい服装</li>
+              <li>飲み物</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="p-block">
+            <h4>スケジュール（時間は目安です）</h4>
+            <ul class="sched">
+              <li><span class="t">9:00</span>オリエンテーション</li>
+              <li><span class="t">9:15</span>ストラップづくり<br><span class="t"></span>（パラコード選び・編む）</li>
+              <li><span class="t">10:30</span>体験終了</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 料金 -->
-<section class="price">
+<!-- お申込み方法 -->
+<section class="apply">
   <div class="container">
-    <h2 class="section-title">料金の目安</h2>
-    <p class="section-subtitle">PRICE</p>
-    <div class="price-table">
-      <div class="price-row header">
-        <div class="label">プラン</div>
-        <div>料金(1人あたり)</div>
-      </div>
-      <div class="price-row">
-        <div class="label">日帰りプログラム</div>
-        <div>◯,◯◯◯円〜</div>
-      </div>
-      <div class="price-row">
-        <div class="label">1泊2日プログラム</div>
-        <div>◯◯,◯◯◯円〜</div>
-      </div>
-      <div class="price-row">
-        <div class="label">2泊3日プログラム</div>
-        <div>◯◯,◯◯◯円〜</div>
-      </div>
-    </div>
-    <p class="price-note">
-      ※宿泊費・食事・体験費用込み(交通費別途)<br>
-      ※人数・内容によって変動します。詳細はお見積もりいたします。
-    </p>
+    <h2>お申込み方法</h2>
+    <p>WEBのみお申込み受付しております！！</p>
+    <a href="https://naturecore.one/contact/" class="btn-cta">お申込フォームはこちら</a>
   </div>
 </section>
 
-<!-- 実績 -->
-<section class="results">
+<!-- お問合せ先 -->
+<section class="contact-info">
   <div class="container">
-    <h2 class="section-title">過去のご利用校</h2>
-    <p class="section-subtitle">RESULTS</p>
-    <div class="result-list">
-      <ul>
-        <li>◯◯市立◯◯小学校(自然体験学習)</li>
-        <li>△△市立△△中学校(修学旅行)</li>
-        <li>◇◇県立◇◇高等学校(探究学習)</li>
-        <li>□□大学附属□□中学校(SDGs学習)</li>
-        <li>その他、全国の小・中・高校でご利用いただいています</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="container">
-    <h2>まずは資料をお取り寄せください</h2>
-    <p>プログラム詳細・料金の資料を無料でお送りします</p>
-    <div class="btn-group">
-      <a href="https://naturecore.one/contact/" class="btn-cta">資料請求はこちら</a>
-      <a href="https://naturecore.one/contact/" class="btn-outline">お問合せフォーム</a>
-    </div>
+    <h2 class="section-title">お問合せ先</h2>
+    <p class="section-subtitle">CONTACT</p>
+    <dl class="info-table">
+      <div class="info-row">
+        <dt>名称</dt>
+        <dd>特定非営利活動法人　Nature core（ネイチャーコア）</dd>
+      </div>
+      <div class="info-row">
+        <dt>住所</dt>
+        <dd>〒501-4452　岐阜県 郡上市 八幡町美山2525</dd>
+      </div>
+      <div class="info-row">
+        <dt>電話</dt>
+        <dd>050‐5897-7485</dd>
+      </div>
+      <div class="info-row">
+        <dt>FAX</dt>
+        <dd>050-3606-0236</dd>
+      </div>
+      <div class="info-row">
+        <dt>フォーム</dt>
+        <dd>
+          <a href="https://naturecore.one/contact/">Naturecore google form</a>
+          <span class="note">（件名に「団体の自然体験のお問い合わせ」を必ずご記入の上、お問い合わせください）</span>
+        </dd>
+      </div>
+    </dl>
   </div>
 </section>
 
@@ -587,17 +1059,17 @@
       <div class="footer-sns">
         <h4>SNS / BLOG</h4>
         <div class="sns-row">
-          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="Facebook" target="_blank" rel="noopener noreferrer">
-            <img src="images/facebook.png" alt="Facebook">
+          <a href="https://www.facebook.com/Naturecore2022" class="sns-btn" title="フェイスブック" target="_blank" rel="noopener noreferrer">
+            <img src="images/facebook.png" alt="フェイスブック">
           </a>
-          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="images/instagram.png" alt="Instagram">
+          <a href="https://www.instagram.com/naturecore2022/" class="sns-btn" title="インスタ" target="_blank" rel="noopener noreferrer">
+            <img src="images/instagram.png" alt="インスタ">
           </a>
           <a href="https://line.me/R/ti/p/@kld3139z" class="sns-btn" title="LINE" target="_blank" rel="noopener noreferrer">
             <img src="images/line.png" alt="LINE">
           </a>
-          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="Blog" target="_blank" rel="noopener noreferrer">
-            <img src="images/blog.png" alt="Blog">
+          <a href="https://naturecore.one/category/camp/" class="sns-btn" title="BLOG" target="_blank" rel="noopener noreferrer">
+            <img src="images/blog.png" alt="BLOG">
           </a>
         </div>
       </div>
